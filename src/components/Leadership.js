@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { ceo } from '../data/content';
+import { Link } from '../router';
 import { ArrowIcon, Container, Eyebrow, Reveal, ease } from './ui';
 
-// Shown until src/assets/images/ceo-numair.jpg is added (see the TODO in data/content.js)
-function PortraitPlaceholder() {
+// Shown until src/assets/images/ceo-numair.jpg is added (see the TODO in data/content.js).
+// Also used by the CEO message on the About page.
+export function PortraitPlaceholder() {
   return (
     <div
       role="img"
@@ -99,13 +101,13 @@ function Leadership() {
           </ul>
 
           <Reveal delay={0.6}>
-            <a
-              href="#contact"
+            <Link
+              to="/#contact"
               className="group mt-12 inline-flex items-center gap-4 border border-gold/60 px-7 py-4 text-[12px] uppercase tracking-[0.18em] transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-ink"
             >
               Speak With Our Team
               <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+            </Link>
           </Reveal>
         </div>
       </Container>

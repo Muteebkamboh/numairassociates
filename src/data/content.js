@@ -50,17 +50,26 @@ function findCeoPhoto() {
   return files.length ? images(files[0]) : null;
 }
 
+// Paths work from every page: "/#section" jumps to a homepage section; "/about" and "/projects" are pages
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Properties', href: '#projects' },
-  { label: 'About', href: '#philosophy' },
-  { label: 'Leadership', href: '#leadership' },
-  { label: 'Services', href: '#services' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  {
+    label: 'Projects',
+    href: '/projects',
+    // Shown as a dropdown in the navbar
+    children: [
+      { label: 'All Projects', href: '/projects' },
+      { label: 'DHA Lahore', href: '/projects/dha-lahore' },
+    ],
+  },
+  { label: 'About', href: '/about' },
+  { label: 'Leadership', href: '/#leadership' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 // The links shown in the centre of the navbar on desktop; the full list lives in the mobile menu
-export const primaryLinks = navLinks.filter((link) => link.href !== '#leadership');
+export const primaryLinks = navLinks.filter((link) => link.href !== '/#leadership');
 
 /*
   Statistics: ILLUSTRATIVE design placeholders, not verified business figures.

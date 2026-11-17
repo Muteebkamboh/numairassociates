@@ -31,7 +31,7 @@ module.exports = {
       fontFamily: {
         // Headings: bold, modern sans-serif (see the heading classes in src/index.css)
         display: ['Montserrat', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-        // Only used by the unused earlier sections (Journal, Locations, ...); not loaded any more
+        // Only used by the unused earlier sections (Journal, Locations, ...); not loaded
         serif: ['"Bodoni Moda"', 'Didot', 'Georgia', 'serif'],
         sans: ['"DM Sans"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
       },

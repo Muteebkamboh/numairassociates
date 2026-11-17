@@ -1,12 +1,13 @@
 import { services } from '../data/content';
+import { Link } from '../router';
 import Icon from './icons';
 import { ArrowIcon, Container, Reveal, SectionHeader } from './ui';
 
 function ServiceCard({ service }) {
   return (
     // The hover lift lives on this inner element, so it never fights the scroll reveal
-    <a
-      href="#contact"
+    <Link
+      to="/#contact"
       aria-label={`${service.title}: enquire about this service`}
       className="group flex h-full flex-col border border-charcoal/10 bg-ivory p-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-charcoal/25 hover:bg-paper sm:p-10 lg:p-9 xl:p-10"
     >
@@ -27,24 +28,23 @@ function ServiceCard({ service }) {
         Enquire
         <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </span>
-    </a>
+    </Link>
   );
 }
 
-function Services() {
+// Shared by the homepage and the About page; the About page passes its own heading text
+function Services({
+  eyebrow = 'Our Services',
+  title = 'Our Services',
+  intro = 'Clear guidance and a thoughtful approach at every stage of your property journey.',
+}) {
   return (
     <section id="services" className="bg-sand py-24 lg:py-36">
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <SectionHeader
-            eyebrow="Our Services"
-            title="Our Services"
-            className="lg:col-span-7"
-          />
+          <SectionHeader eyebrow={eyebrow} title={title} className="lg:col-span-7" />
           <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9">
-            <p className="text-[15px] leading-relaxed text-charcoal/70">
-              Clear guidance and a thoughtful approach at every stage of your property journey.
-            </p>
+            <p className="text-[15px] leading-relaxed text-charcoal/70">{intro}</p>
           </Reveal>
         </div>
 

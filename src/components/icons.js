@@ -68,6 +68,94 @@ const paths = {
       <path d="M7 15v4a1 1 0 0 0 1 1h1.5M19 9a4 4 0 0 1 0 6" />
     </>
   ),
+  // Project facilities ("What's Inside" on project pages)
+  plot: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M3 12h18M12 3v18" />
+    </>
+  ),
+  store: (
+    <>
+      <path d="M4 10v10h16V10M3 4h18l-1.5 6h-15L3 4Z" />
+      <path d="M10 20v-5h4v5" />
+    </>
+  ),
+  education: (
+    <>
+      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+      <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" />
+    </>
+  ),
+  health: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M12 7.5v9M7.5 12h9" />
+    </>
+  ),
+  shopping: (
+    <>
+      <path d="M5 8h14l-1 13H6L5 8Z" />
+      <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+    </>
+  ),
+  mosque: (
+    <>
+      <path d="M6 21v-7a6 6 0 0 1 12 0v7M3 21h18M12 5V3" />
+      <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+    </>
+  ),
+  park: (
+    <>
+      <path d="M12 21v-6M12 15a5 5 0 0 0 5-5c0-3-2.2-7-5-7S7 7 7 10a5 5 0 0 0 5 5ZM5 21h14" />
+    </>
+  ),
+  recreation: (
+    <>
+      <circle cx="12" cy="9" r="4" />
+      <path d="M12 2v1M5.6 4.6l.7.7M18.4 4.6l-.7.7M3 9h1M20 9h1M4 18c2.7-1.3 5.3-1.3 8 0s5.3 1.3 8 0M4 21c2.7-1.3 5.3-1.3 8 0s5.3 1.3 8 0" />
+    </>
+  ),
+  sports: (
+    <>
+      <path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6" />
+    </>
+  ),
+  golf: (
+    <>
+      <path d="M8 21V3l9 4-9 4" />
+      <path d="M4 21c1.5-1.2 5.5-2 8-2s5 .5 7 2" />
+    </>
+  ),
+  road: (
+    <>
+      <path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2" />
+    </>
+  ),
+  people: (
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5" />
+    </>
+  ),
+  briefcase: (
+    <>
+      <rect x="3" y="7" width="18" height="13" />
+      <path d="M9 7V4h6v3M3 12h18" />
+    </>
+  ),
+  hotel: (
+    <>
+      <path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6" />
+      <circle cx="7" cy="11" r="2" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
 };
 
 function Icon({ name, className = 'h-6 w-6' }) {

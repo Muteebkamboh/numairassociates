@@ -7,8 +7,11 @@ const emptyForm = { name: '', email: '', phone: '', interest: enquiryTypes[0], m
 const PREFILL_EVENT = 'enquiry:prefill';
 
 // Lets other sections open the form with an enquiry type and a starter message filled in.
-// Call it from a link to #contact; the link's normal jump to the form still happens.
+// Call it from a link to /#contact. If the form is not on screen yet (the visitor is on another
+// page), the details wait in `pendingPrefill` and are applied when the form appears.
+let pendingPrefill = null;
 export function prefillEnquiry(detail) {
+  pendingPrefill = detail;
   window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail }));
 }
 
@@ -56,14 +59,17 @@ function Contact() {
 
   // Fill in the enquiry type and a starter message; never overwrite a message already typed
   useEffect(() => {
-    const handlePrefill = (event) => {
-      const { interest, message } = event.detail || {};
+    const applyPrefill = (detail) => {
+      const { interest, message } = detail || {};
+      pendingPrefill = null;
       setValues((current) => ({
         ...current,
         interest: enquiryTypes.includes(interest) ? interest : current.interest,
         message: current.message.trim() ? current.message : message || '',
       }));
     };
+    if (pendingPrefill) applyPrefill(pendingPrefill);
+    const handlePrefill = (event) => applyPrefill(event.detail);
     window.addEventListener(PREFILL_EVENT, handlePrefill);
     return () => window.removeEventListener(PREFILL_EVENT, handlePrefill);
   }, []);
