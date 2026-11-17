@@ -52,15 +52,14 @@ export function ProjectOverview({ paragraphs, image }) {
           <div className="relative lg:col-span-6">
             <span aria-hidden="true" className="absolute -left-4 -top-4 h-24 w-24 border-l-2 border-t-2 border-gold sm:-left-6 sm:-top-6" />
             <span aria-hidden="true" className="absolute -bottom-4 -right-4 h-24 w-24 border-b-2 border-r-2 border-gold sm:-bottom-6 sm:-right-6" />
-            {image.isLogo ? (
-              <ProjectImage src={image.src} alt={image.alt} fit="contain" className="aspect-[4/3] lg:aspect-[5/4]" />
-            ) : (
-              <RevealImage
-                src={image.src}
-                alt={image.alt}
-                className="aspect-[4/3] lg:aspect-[5/4]"
-                imgClassName="transition-transform duration-[1.6s] ease-out hover:scale-[1.04]"
-              />
+            <RevealImage
+              src={image.src}
+              alt={image.alt}
+              className="aspect-[4/3] lg:aspect-[5/4]"
+              imgClassName="transition-transform duration-[1.6s] ease-out hover:scale-[1.04]"
+            />
+            {image.credit && (
+              <p className="mt-3 text-right text-[10px] font-medium uppercase tracking-[0.14em] text-taupe">{image.credit}</p>
             )}
           </div>
         )}
@@ -305,6 +304,7 @@ export function WhatsInside({ features, visuals = [], name }) {
                   <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-6 pb-5 pt-16">
                     <p className="text-[10px] font-semibold uppercase tracking-label text-gold">Inside</p>
                     <p className="mt-1 text-[15px] font-semibold text-ivory">{name}</p>
+                    {visual.credit && <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-white/60">{visual.credit}</p>}
                   </figcaption>
                 </figure>
               ))}
@@ -321,25 +321,44 @@ export function WhatsInside({ features, visuals = [], name }) {
   );
 }
 
-// Gallery: only rendered once extra photographs have been added to the project's `gallery`
+/*
+  Gallery: extra images such as official master plans and location maps. Rendered only when the
+  project has some. Plans (`fit: 'plan'`) are shown whole, never cropped.
+*/
 export function ProjectGallery({ images, name }) {
   if (!images || images.length === 0) return null;
+  const single = images.length === 1;
   return (
     <section className="bg-paper pb-20 lg:pb-28">
       <Container>
         <Reveal y={16}>
-          <SectionLabel>Gallery</SectionLabel>
+          <SectionLabel>Plans &amp; Gallery</SectionLabel>
         </Reveal>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {images.map((src, index) => (
+        <ul className={`mt-8 grid gap-6 ${single ? '' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+          {images.map((image, index) => (
             <motion.li
-              key={src}
+              key={image.src}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={revealViewport}
               transition={{ duration: motionTokens.duration, delay: (index % 3) * motionTokens.stagger, ease }}
             >
-              <ProjectImage src={src} alt={`${name} — photograph ${index + 1}`} className="aspect-[4/3] rounded-[4px]" />
+              <figure className="overflow-hidden rounded-[6px] border border-charcoal/10 bg-ivory shadow-[0_30px_60px_-48px_rgba(36,35,33,0.5)]">
+                <ProjectImage
+                  src={image.src}
+                  alt={image.alt || `${name} — image ${index + 1}`}
+                  fit={image.fit || 'cover'}
+                  className={single ? 'aspect-[4/3] max-h-[760px] w-full sm:aspect-[16/10]' : 'aspect-[4/3]'}
+                />
+                {(image.caption || image.credit) && (
+                  <figcaption className="flex items-center justify-between gap-4 border-t border-charcoal/10 px-5 py-4">
+                    <span className="text-[13px] font-semibold text-charcoal">{image.caption}</span>
+                    {image.credit && (
+                      <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-taupe">{image.credit}</span>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
             </motion.li>
           ))}
         </ul>

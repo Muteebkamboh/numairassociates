@@ -4,29 +4,34 @@
   DHA Lahore has its own page and data: see src/data/dha.js.
 
   ─── PHOTOGRAPHS ────────────────────────────────────────────────────────────────────────────
-  Project photographs live in src/images/ and are imported below.
-  - `image`         main image: the All Projects card and the top of the project's page.
-                    `imageIsLogo: true` shows it whole on a light panel (for logo artwork).
-  - `insideImages`  the "… inside" photographs: shown on the project's own page
-                    (Project Overview when the main image is a logo, and What's Inside).
-  - `gallery`       optional extra photographs (a Gallery section appears when it has any).
-  - `mapImage`      optional map artwork; otherwise a live Google Map of the address is shown.
-  To change a photograph, replace the file in src/images/ (same name) or update the import.
-  An empty image shows a neutral placeholder, never a broken image.
+  Official images, used with Numair Associates' permission, live in
+  src/assets/images/projects/<project-slug>/ and are imported below. Each one keeps its source
+  in `credit`, shown discreetly beside the image.
+  - `image`         main image: the All Projects card and the top of the project's page
+  - `insideImages`  further photographs for the project's own page (overview / What's Inside)
+  - `gallery`       extra images such as official master plans (`fit: 'plan'` shows them whole)
+  Image priority: 1) official images found online, 2) the client's photographs in src/images/
+  for projects without one, 3) a neutral "photograph coming soon" placeholder.
+  `imageIsLogo: true` shows logo artwork whole on a light panel instead of cropping it.
   ─────────────────────────────────────────────────────────────────────────────────────────
 */
 
-import lahoreSmartCityImage from '../images/Lahore smart city.jpeg';
+// Al Kabir Town Phase 2 — official images from Al Kabir Developers (alkabirdeveloper.com)
+import alKabirAerial from '../assets/images/projects/al-kabir-town-phase-2/al-kabir-town-phase-2-aerial.jpg';
+import alKabirGate from '../assets/images/projects/al-kabir-town-phase-2/al-kabir-town-entrance-gate.jpg';
+import alKabirMasterPlan from '../assets/images/projects/al-kabir-town-phase-2/al-kabir-town-phase-2-master-plan.jpg';
+// Union Town — official images from uniontown.com.pk
+import unionTownBoulevard from '../assets/images/projects/union-town-lahore/union-town-commercial-boulevard.jpg';
+import unionTownLocationMap from '../assets/images/projects/union-town-lahore/union-town-location-map.jpg';
+// Bahria Orchard — official image from Bahria Town (bahriatown.com)
+import bahriaOrchardEntrance from '../assets/images/projects/bahria-orchard-lahore/bahria-orchard-entrance.jpg';
+// Projects without an official image online use the client's photographs from src/images/
+import lahoreSmartCityLogo from '../images/Lahore smart city.jpeg';
 import lahoreSmartCityInside from '../images/Lahore smart city inside..jpeg';
-import alKabirTownImage from '../images/Al Kabir Town.jpeg';
-import capitalSmartCityImage from '../images/Smart City Capital.jpeg';
+import capitalSmartCityLogo from '../images/Smart City Capital.jpeg';
 import capitalSmartCityInside from '../images/Smart City Capital inside.jpeg';
 import irisTowerImage from '../images/IRIS tower.jpeg';
 import irisTowerInside from '../images/IRIS tower inside.jpeg';
-import unionTownImage from '../images/Union Town.jpeg';
-import unionTownInside from '../images/Union Town inside.jpeg';
-import bahriaOrchardImage from '../images/Bahria Orchard Lahore.jpeg';
-import bahriaOrchardInside from '../images/Bahria Orchard Lahore inside.jpeg';
 import hsPrimeTowerImage from '../images/Hs prime tower.jpeg';
 import hsPrimeTowerInside from '../images/Hs prime tower inside.jpeg';
 
@@ -57,15 +62,14 @@ export const projects = [
     city: 'Lahore',
     shortLocation: 'GT Road, Lahore',
 
-    // MAIN IMAGE: src/images/Lahore smart city.jpeg (logo artwork, shown whole)
-    image: lahoreSmartCityImage,
+    // MAIN IMAGE — no official image could be sourced online, so the client's own images are used
+    // (src/images/Lahore smart city.jpeg is logo artwork, shown whole; the inside photograph is
+    // used on the project's page). To replace them, import an official image and update these lines.
+    image: lahoreSmartCityLogo,
     imageIsLogo: true,
     imageAlt: 'Lahore Smart City logo',
-    // INSIDE IMAGES: src/images/Lahore smart city inside..jpeg
     insideImages: [{ src: lahoreSmartCityInside, alt: 'Aerial view of Lahore Smart City' }],
-    // ADD ADDITIONAL LAHORE SMART CITY GALLERY IMAGES HERE
     gallery: [],
-    // ADD A LAHORE SMART CITY MAP IMAGE HERE (optional; replaces the live map)
     mapImage: '',
 
     summary:
@@ -102,17 +106,20 @@ export const projects = [
     city: 'Lahore',
     shortLocation: 'Main Raiwind Road, Lahore',
 
-    // MAIN IMAGE: src/images/Al Kabir Town.jpeg
-    image: alKabirTownImage,
-    imageAlt: 'Entrance of Al Kabir Town',
-    // INSIDE IMAGES: src/images/Al Kabir Town inside.jpeg is currently an identical copy of the
-    // main image, so it is not repeated here. Replace that file with a different photograph and add:
-    //   import alKabirTownInside from '../images/Al Kabir Town inside.jpeg';
-    //   insideImages: [{ src: alKabirTownInside, alt: 'Inside Al Kabir Town Phase 2' }],
-    insideImages: [],
-    // ADD ADDITIONAL AL KABIR TOWN PHASE 2 GALLERY IMAGES HERE
-    gallery: [],
-    // ADD AN AL KABIR TOWN PHASE 2 MAP IMAGE HERE (optional; replaces the live map)
+    // MAIN IMAGE — official aerial view (Al Kabir Developers)
+    image: alKabirAerial,
+    imageAlt: 'Aerial view of Al-Kabir Town Phase II, Lahore',
+    credit: 'Image: Al Kabir Developers',
+    insideImages: [{ src: alKabirGate, alt: 'Entrance gate of Al-Kabir Town', credit: 'Image: Al Kabir Developers' }],
+    gallery: [
+      {
+        src: alKabirMasterPlan,
+        alt: 'Official master plan of Al-Kabir Town Phase II',
+        caption: 'Official master plan',
+        credit: 'Al Kabir Developers',
+        fit: 'plan',
+      },
+    ],
     mapImage: '',
 
     summary:
@@ -149,15 +156,14 @@ export const projects = [
     city: 'Islamabad – Rawalpindi',
     shortLocation: 'M-2 Motorway, Rawalpindi',
 
-    // MAIN IMAGE: src/images/Smart City Capital.jpeg (logo artwork, shown whole)
-    image: capitalSmartCityImage,
+    // MAIN IMAGE — no official image could be sourced online, so the client's own images are used
+    // (src/images/Smart City Capital.jpeg is logo artwork, shown whole; the inside photograph is
+    // used on the project's page). To replace them, import an official image and update these lines.
+    image: capitalSmartCityLogo,
     imageIsLogo: true,
     imageAlt: 'Capital Smart City logo',
-    // INSIDE IMAGES: src/images/Smart City Capital inside.jpeg
     insideImages: [{ src: capitalSmartCityInside, alt: 'Aerial view of Capital Smart City' }],
-    // ADD ADDITIONAL CAPITAL SMART CITY GALLERY IMAGES HERE
     gallery: [],
-    // ADD A CAPITAL SMART CITY MAP IMAGE HERE (optional; replaces the live map)
     mapImage: '',
 
     summary:
@@ -191,14 +197,12 @@ export const projects = [
     city: 'Lahore',
     shortLocation: 'Al Kabir Downtown, Lahore',
 
-    // MAIN IMAGE: src/images/IRIS tower.jpeg
+    // MAIN IMAGE — no official image of IRIS Tower could be sourced online, so the client's own
+    // photographs from src/images/ are used (IRIS tower.jpeg and IRIS tower inside.jpeg).
     image: irisTowerImage,
     imageAlt: 'IRIS Tower, a mixed-use high-rise in Al Kabir Downtown, Lahore',
-    // INSIDE IMAGES: src/images/IRIS tower inside.jpeg
     insideImages: [{ src: irisTowerInside, alt: 'Designated kids’ play area inside IRIS Tower' }],
-    // ADD ADDITIONAL IRIS TOWER GALLERY IMAGES HERE
     gallery: [],
-    // ADD AN IRIS TOWER MAP IMAGE HERE (optional; replaces the live map)
     mapImage: '',
 
     summary:
@@ -235,15 +239,20 @@ export const projects = [
     city: 'Lahore',
     shortLocation: 'Pine Avenue, Lahore',
 
-    // MAIN IMAGE: src/images/Union Town.jpeg (logo artwork, shown whole)
-    image: unionTownImage,
-    imageIsLogo: true,
-    imageAlt: 'Union Town logo',
-    // INSIDE IMAGES: src/images/Union Town inside.jpeg
-    insideImages: [{ src: unionTownInside, alt: 'Aerial view of Union Town at sunset' }],
-    // ADD ADDITIONAL UNION TOWN GALLERY IMAGES HERE
-    gallery: [],
-    // ADD A UNION TOWN MAP IMAGE HERE (optional; replaces the live map)
+    // MAIN IMAGE — official rendering of the commercial boulevard (Union Town)
+    image: unionTownBoulevard,
+    imageAlt: 'Commercial boulevard and clock tower at Union Town, Lahore',
+    credit: 'Image: Union Town',
+    insideImages: [],
+    gallery: [
+      {
+        src: unionTownLocationMap,
+        alt: 'Official location map of Union Town and its surroundings',
+        caption: 'Official location map',
+        credit: 'Union Town',
+        fit: 'plan',
+      },
+    ],
     mapImage: '',
 
     summary:
@@ -290,15 +299,12 @@ export const projects = [
     city: 'Lahore',
     shortLocation: 'Main Raiwind Road, Lahore',
 
-    // MAIN IMAGE: src/images/Bahria Orchard Lahore.jpeg (logo artwork, shown whole)
-    image: bahriaOrchardImage,
-    imageIsLogo: true,
-    imageAlt: 'Bahria Orchard logo',
-    // INSIDE IMAGES: src/images/Bahria Orchard Lahore inside.jpeg
-    insideImages: [{ src: bahriaOrchardInside, alt: 'Tree-lined boulevard and homes in Bahria Orchard' }],
-    // ADD ADDITIONAL BAHRIA ORCHARD GALLERY IMAGES HERE
+    // MAIN IMAGE — official photograph (Bahria Town)
+    image: bahriaOrchardEntrance,
+    imageAlt: 'Landscaped entrance of Bahria Orchard, Lahore',
+    credit: 'Image: Bahria Town',
+    insideImages: [],
     gallery: [],
-    // ADD A BAHRIA ORCHARD MAP IMAGE HERE (optional; replaces the live map)
     mapImage: '',
 
     summary:
@@ -335,14 +341,12 @@ export const projects = [
     city: 'Lahore',
     shortLocation: 'Main Airport Road, Lahore',
 
-    // MAIN IMAGE: src/images/Hs prime tower.jpeg
+    // MAIN IMAGE — no official image could be sourced online, so the client's own photographs from
+    // src/images/ are used (Hs prime tower.jpeg and Hs prime tower inside.jpeg).
     image: hsPrimeTowerImage,
     imageAlt: 'HS Prime Tower, a mixed-use high-rise on Main Airport Road, Lahore',
-    // INSIDE IMAGES: src/images/Hs prime tower inside.jpeg
     insideImages: [{ src: hsPrimeTowerInside, alt: 'Aerial view of a roundabout and residential streets' }],
-    // ADD ADDITIONAL HS PRIME TOWER GALLERY IMAGES HERE
     gallery: [],
-    // ADD AN HS PRIME TOWER MAP IMAGE HERE (optional; replaces the live map)
     mapImage: '',
 
     summary:
@@ -387,14 +391,15 @@ export function relatedProjects(project, count = 3) {
 }
 
 /*
-  Images for a project's own page, so each photograph appears only once outside the top section:
+  Images for a project's own page, so each photograph appears only once below the top section:
   - overview: the main photograph, or the first inside photograph when the main image is a logo
+              (or missing)
   - inside:   the remaining inside photographs, for "What's Inside"
 */
 export function detailImages(project) {
   const inside = project.insideImages || [];
-  if (!project.imageIsLogo) {
-    return { overview: { src: project.image, alt: project.imageAlt }, inside };
+  if (project.image && !project.imageIsLogo) {
+    return { overview: { src: project.image, alt: project.imageAlt, credit: project.credit }, inside };
   }
   return { overview: inside[0] || null, inside: inside.slice(1) };
 }

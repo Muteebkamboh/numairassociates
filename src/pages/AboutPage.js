@@ -1,4 +1,4 @@
-import PageHero from '../components/PageHero';
+import AboutIntro from '../components/about/AboutIntro';
 import CtaBanner from '../components/CtaBanner';
 import CeoMessage from '../components/about/CeoMessage';
 import OurStory from '../components/about/OurStory';
@@ -7,7 +7,7 @@ import Mission from '../components/about/Mission';
 import WhyChooseUs from '../components/about/WhyChooseUs';
 import ClientExperiences from '../components/about/ClientExperiences';
 import Services from '../components/Services';
-import { aboutHero, ctaImage } from '../data/about';
+import { ctaImage } from '../data/about';
 
 /*
   About Us page (/about): its own page, rendered instead of the homepage sections (see App.js).
@@ -16,15 +16,7 @@ import { aboutHero, ctaImage } from '../data/about';
 function AboutPage() {
   return (
     <>
-      <PageHero
-        crumb="About Us"
-        eyebrow="About Numair Associates"
-        title={[{ text: 'Built on Trust.' }, { text: 'Guided by Insight.', gold: true }]}
-        text="We believe every property decision deserves thoughtful guidance. From plots and residential properties to high-rise developments, we help clients explore opportunities with clarity and confidence."
-        image={aboutHero.image}
-        imageAlt={aboutHero.imageAlt}
-        imagePosition="bg-[position:68%_center] lg:bg-[position:center_40%]"
-      />
+      <AboutIntro />
       <CeoMessage />
       <OurStory />
       <Highlights />

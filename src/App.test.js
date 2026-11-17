@@ -75,7 +75,7 @@ test('the About link opens the About page and back again', async () => {
   render(<App />);
   fireEvent.click(screen.getAllByRole('link', { name: 'About' })[0]);
   expect(
-    await screen.findByRole('heading', { level: 1, name: /built on trust\. guided by insight\./i })
+    await screen.findByRole('heading', { level: 1, name: /building trust\. creating real estate opportunities\./i })
   ).toBeInTheDocument();
   expect(window.location.pathname).toBe('/about');
   expect(screen.getByRole('heading', { name: 'A Message From Our Leadership' })).toBeInTheDocument();
@@ -94,6 +94,13 @@ test('visiting /about directly shows the About page with its breadcrumb', () => 
   window.history.pushState({}, '', '/about');
   render(<App />);
   expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toHaveTextContent('Home/About Us');
+
+  // The first section presents the company introduction exactly, with the values highlighted
+  expect(screen.getByText(/^Numair Associates is a professional real estate agency committed to providing reliable property solutions/)).toBeInTheDocument();
+  ['integrity', 'transparency', 'professionalism'].forEach((value) =>
+    expect(screen.getByText(value)).toHaveClass('text-gold')
+  );
+  expect(screen.getByText('Who We Are')).toBeInTheDocument();
   expect(document.title).toBe('About Us — Numair Associates');
 
   // Only About content: none of the homepage sections or the enquiry form
@@ -139,6 +146,14 @@ test('the Projects dropdown offers All Projects and DHA Lahore, and All Projects
   PROJECT_NAMES.forEach((name) =>
     expect(screen.getByRole('link', { name: `Learn more about ${name}` })).toHaveAttribute('href', expect.stringMatching(/^\/projects\/[a-z0-9-]+$/))
   );
+  // Official images where they could be sourced (card images sit in aria-hidden links, so match
+  // by alt text); a neutral placeholder for the other four
+  expect(screen.getAllByAltText('Aerial view of Al-Kabir Town Phase II, Lahore').length).toBeGreaterThan(0);
+  expect(screen.getAllByAltText('Landscaped entrance of Bahria Orchard, Lahore').length).toBeGreaterThan(0);
+  expect(screen.getAllByAltText('Commercial boulevard and clock tower at Union Town, Lahore').length).toBeGreaterThan(0);
+  // Projects without an official online image use the client's own photographs: no placeholders
+  expect(screen.getAllByAltText('IRIS Tower, a mixed-use high-rise in Al Kabir Downtown, Lahore').length).toBeGreaterThan(0);
+  expect(screen.getAllByAltText('Lahore Smart City logo').length).toBeGreaterThan(0);
   expect(screen.queryAllByText('Photograph coming soon')).toHaveLength(0);
   // The removed section stays removed; the company introduction remains
   expect(screen.queryByText(/looking for something specific/i)).not.toBeInTheDocument();
@@ -192,7 +207,7 @@ test('Learn More opens a complete project page with every section', async () => 
   expect(screen.getAllByText('4 Years').length).toBeGreaterThan(0);
   // Fields this project does not have are not shown
   expect(screen.queryByText('Master Planner')).not.toBeInTheDocument();
-  // Main photograph at the top and in the overview; the inside photograph under What's Inside
+  // The client's IRIS Tower photographs: main image at the top and in the overview, inside photo under What's Inside
   expect(screen.getAllByRole('img', { name: /^IRIS Tower, a mixed-use high-rise/ }).length).toBeGreaterThanOrEqual(2);
   expect(screen.getByRole('img', { name: 'Designated kids’ play area inside IRIS Tower' })).toBeInTheDocument();
   // A live map of the supplied address
@@ -214,15 +229,17 @@ test('HS Prime Tower has its own page with only the supplied information', () =>
   expect(screen.getAllByText('Mixed-Use High-Rise Development').length).toBeGreaterThan(0);
   expect(screen.getByText('Hotel Suites')).toBeInTheDocument();
   ['Payment Plan', 'Approval / NOC', 'Master Planner'].forEach((label) => expect(screen.queryByText(label)).not.toBeInTheDocument());
-  expect(screen.getByRole('img', { name: 'Aerial view of a roundabout and residential streets' })).toBeInTheDocument();
 });
 
-test('logo artwork is shown whole, and the inside photograph is used in the overview', () => {
+test('official project images are shown with their source credit', () => {
   window.history.pushState({}, '', '/projects/union-town-lahore');
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: 'Union Town, Lahore' })).toBeInTheDocument();
-  expect(screen.getByRole('img', { name: 'Union Town logo' })).toHaveClass('object-contain');
-  expect(screen.getByRole('img', { name: 'Aerial view of Union Town at sunset' })).toBeInTheDocument();
+  expect(screen.getAllByRole('img', { name: 'Commercial boulevard and clock tower at Union Town, Lahore' }).length).toBeGreaterThanOrEqual(2);
+  expect(screen.getAllByText('Image: Union Town').length).toBeGreaterThan(0);
+  // The official location map is shown whole in the gallery
+  expect(screen.getByRole('img', { name: 'Official location map of Union Town and its surroundings' })).toHaveClass('object-contain');
+  expect(screen.getByText('Official location map')).toBeInTheDocument();
   expect(screen.getByText('Key Location Advantages')).toBeInTheDocument();
   expect(screen.getByText('Easy approach towards Lahore Ring Road.')).toBeInTheDocument();
   expect(screen.getByText('Sports Complex')).toBeInTheDocument();
@@ -230,6 +247,14 @@ test('logo artwork is shown whole, and the inside photograph is used in the over
     'href',
     expect.stringContaining('https://www.google.com/maps/dir/?api=1&destination=Union%20Town')
   );
+});
+
+test('Al Kabir Town Phase 2 shows its aerial view, entrance gate and official master plan', () => {
+  window.history.pushState({}, '', '/projects/al-kabir-town-phase-2');
+  render(<App />);
+  expect(screen.getAllByRole('img', { name: 'Aerial view of Al-Kabir Town Phase II, Lahore' }).length).toBeGreaterThan(0);
+  expect(screen.getByRole('img', { name: 'Entrance gate of Al-Kabir Town' })).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: 'Official master plan of Al-Kabir Town Phase II' })).toHaveClass('object-contain');
 });
 
 test('DHA Lahore has its own page with all seven phase groups and no Learn More links', async () => {
@@ -253,5 +278,18 @@ test('DHA Lahore has its own page with all seven phase groups and no Learn More 
     'DHA Lahore — Phase 10',
   ]);
   phases.forEach((phase) => expect(within(phase).queryAllByRole('link')).toHaveLength(0));
+  // Every phase has its own official image (photograph, master plan or concept visual)
+  expect(phases.map((phase) => within(phase).getByRole('img').getAttribute('alt'))).toEqual([
+    'The Defence Club, J-Sector, Phase I',
+    'Capt Fasih Babar Amin Shaheed Sports Complex, Phase 6',
+    'Official master plan, Phase VII',
+    'Lemniscate Club, Phase 8',
+    'Official master plan, DHA Town Phase IX',
+    'Official master plan, Phase IX (Prism)',
+    'Official concept visual, Phase X',
+  ]);
+  // The hero uses the client's DHA Lahore image, shown whole
+  expect(screen.getByRole('img', { name: 'DHA Lahore logo' })).toHaveClass('object-contain');
+  expect(screen.queryAllByText('Photograph coming soon')).toHaveLength(0);
   expect(screen.queryByText(/learn more/i)).not.toBeInTheDocument();
 });

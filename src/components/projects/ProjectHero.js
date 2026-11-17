@@ -24,7 +24,8 @@ function SplitTitle({ text }) {
 /*
   Opening section of a project's own page (and DHA Lahore): a dark, cinematic split layout.
   Left: breadcrumb, a large bold title, a short introduction, key facts and two jump links.
-  Right: the project's main image in a gold-framed panel (logo artwork is shown whole on white).
+  Right: the project's main image in a gold-framed panel, with its source credit
+  (logo artwork is shown whole on white).
   It sits under the transparent navbar (-mt-20), like the homepage hero.
 
   `facts`: up to three { label, value } pairs from the supplied project information.
@@ -36,7 +37,7 @@ const defaultLinks = [
   { label: 'View Location', href: '#location' },
 ];
 
-function ProjectHero({ crumbs, eyebrow, title, intro, image, imageAlt, imageIsLogo, facts = [], badge, links = defaultLinks }) {
+function ProjectHero({ crumbs, eyebrow, title, intro, image, imageAlt, imageIsLogo, credit, facts = [], badge, links = defaultLinks }) {
   const [primary, secondary] = links;
   const reduceMotion = useReducedMotion();
 
@@ -145,6 +146,11 @@ function ProjectHero({ crumbs, eyebrow, title, intro, image, imageAlt, imageIsLo
               priority
               className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]"
             />
+            {credit && image && (
+              <p className="absolute right-3 top-3 bg-black/55 px-2 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
+                {credit}
+              </p>
+            )}
           </motion.div>
 
           {badge && (

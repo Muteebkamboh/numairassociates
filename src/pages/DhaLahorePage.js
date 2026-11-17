@@ -8,7 +8,11 @@ import { dha, dhaPhases } from '../data/dha';
 
 const info = (label) => dha.info.find((item) => item.label === label);
 
-// One phase group: photograph and text side by side, alternating sides down the page
+// How each kind of phase image is framed: photographs fill the frame; plans and the concept
+// visual are shown whole so nothing is cropped away
+const phaseFit = { photo: 'cover', plan: 'plan', concept: 'cover' };
+
+// One phase group: image and text side by side, alternating sides down the page
 function PhaseRow({ phase, index }) {
   const imageFirst = index % 2 === 0;
   return (
@@ -16,14 +20,25 @@ function PhaseRow({ phase, index }) {
       as="article"
       className="group grid overflow-hidden rounded-[6px] border border-charcoal/10 bg-ivory shadow-[0_30px_60px_-48px_rgba(36,35,33,0.5)] lg:grid-cols-12"
     >
-      <div className={`overflow-hidden lg:col-span-6 ${imageFirst ? '' : 'lg:order-2'}`}>
+      <figure className={`relative overflow-hidden lg:col-span-6 ${imageFirst ? '' : 'lg:order-2'}`}>
         <ProjectImage
           src={phase.image}
-          alt={phase.title}
-          className="aspect-[16/10] h-full lg:aspect-auto lg:min-h-[400px]"
+          alt={phase.caption || phase.title}
+          fit={phaseFit[phase.imageKind] || 'cover'}
+          className="aspect-[16/10] h-full lg:aspect-auto lg:min-h-[420px]"
           imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04]"
         />
-      </div>
+        {phase.caption && (
+          <figcaption className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-auto">
+            <span className="bg-ink/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ivory backdrop-blur-sm">
+              {phase.caption}
+            </span>
+            <span className="bg-ivory/90 px-2 py-1.5 text-[9px] font-medium uppercase tracking-[0.14em] text-charcoal/70">
+              {phase.credit}
+            </span>
+          </figcaption>
+        )}
+      </figure>
       <div className={`relative flex flex-col justify-center p-7 sm:p-10 lg:col-span-6 lg:p-14 ${imageFirst ? '' : 'lg:order-1'}`}>
         <span
           aria-hidden="true"

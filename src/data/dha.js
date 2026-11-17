@@ -1,28 +1,31 @@
 /*
   DHA Lahore page data (/projects/dha-lahore). All text is as supplied by Numair Associates.
 
-  ─── ADDING PHOTOGRAPHS ─────────────────────────────────────────────────────────────────────
-  Save DHA photographs in public/images/projects/dha-lahore/ and fill in the matching
-  "ADD ... IMAGE HERE" line below, e.g. image: photo('dha-lahore/phase-6.jpg'),
-  Until an image is filled in, the page shows a neutral placeholder.
-
-  Phase photographs: no freely licensed, phase-verified photographs were found. Official
-  photographs are published by DHA Lahore (https://dhalahore.org); please obtain permission (or
-  photographs from the client's own visits) before adding them, and note the credit beside each.
+  ─── IMAGES ────────────────────────────────────────────────────────────────────────────────
+  Official DHA Lahore images (https://dhalahore.org), used with Numair Associates' permission,
+  saved in src/assets/images/projects/dha-lahore/. Each phase records what kind of image it is:
+  - 'photo'   a photograph of a DHA facility located in that phase
+  - 'plan'    the official DHA master plan of that phase (no phase photograph is published)
+  - 'concept' DHA's official concept visual (Phase X is a planned expansion)
+  To use a different image, save it in that folder, import it below and update the phase.
   ─────────────────────────────────────────────────────────────────────────────────────────
 */
 
-// photo() is used in the image lines below once DHA photographs are added
-// eslint-disable-next-line no-unused-vars
-import { photo } from './projects';
+// Hero: the client's DHA Lahore image (src/images/DHA Lahore.jpeg, logo artwork shown whole)
 import dhaLahoreLogo from '../images/DHA Lahore.jpeg';
+import phase1to5 from '../assets/images/projects/dha-lahore/dha-phase-1-defence-club-j-sector.jpg';
+import phase6 from '../assets/images/projects/dha-lahore/dha-phase-6-sports-complex.jpg';
+import phase7Plan from '../assets/images/projects/dha-lahore/dha-phase-7-master-plan.jpg';
+import phase8 from '../assets/images/projects/dha-lahore/dha-phase-8-lemniscate-club.jpg';
+import phase9TownPlan from '../assets/images/projects/dha-lahore/dha-phase-9-town-master-plan.jpg';
+import phase9PrismPlan from '../assets/images/projects/dha-lahore/dha-phase-9-prism-master-plan.jpg';
+import phase10Concept from '../assets/images/projects/dha-lahore/dha-phase-10-concept.jpg';
 
 export const dha = {
   name: 'DHA Lahore',
   tagline: 'A Legacy of Premium Living and Real Estate Opportunities',
 
-  // MAIN HERO IMAGE: src/images/DHA Lahore.jpeg (logo artwork, shown whole).
-  // To use a photograph instead, import it here and set heroImageIsLogo to false.
+  // HERO IMAGE: src/images/DHA Lahore.jpeg (logo artwork, shown whole on a light panel)
   heroImage: dhaLahoreLogo,
   heroImageIsLogo: true,
   heroImageAlt: 'DHA Lahore logo',
@@ -43,9 +46,10 @@ export const dhaPhases = [
     label: 'Phases 1 – 5',
     title: 'DHA Lahore — Phases 1 to 5',
 
-    // ADD DHA PHASES 1–5 IMAGE HERE
-    // Save as public/images/projects/dha-lahore/phases-1-5.jpg, then: image: photo('dha-lahore/phases-1-5.jpg'),
-    image: '',
+    image: phase1to5,
+    imageKind: 'photo',
+    caption: 'The Defence Club, J-Sector, Phase I',
+    credit: 'Photo: DHA Lahore',
 
     description:
       'DHA Lahore Phases 1 to 5 represent the foundation of DHA’s established real estate market, offering well-developed residential communities, established commercial areas and convenient access to major city destinations. These phases feature a variety of residential plots, luxury houses, commercial properties, shopping centers, educational institutions, healthcare facilities, and recreational spaces, making them attractive for families, business owners and property investors.',
@@ -55,9 +59,10 @@ export const dhaPhases = [
     label: 'Phase 6',
     title: 'DHA Lahore — Phase 6',
 
-    // ADD DHA PHASE 6 IMAGE HERE
-    // Save as public/images/projects/dha-lahore/phase-6.jpg, then: image: photo('dha-lahore/phase-6.jpg'),
-    image: '',
+    image: phase6,
+    imageKind: 'photo',
+    caption: 'Capt Fasih Babar Amin Shaheed Sports Complex, Phase 6',
+    credit: 'Photo: DHA Lahore',
 
     description:
       'DHA Phase 6 is one of Lahore’s prominent premium residential and commercial destinations, known for its modern infrastructure, wide roads, well-planned sectors and upscale lifestyle. With luxury residences, residential plots, commercial opportunities, shopping destinations and proximity to Defence Raya, it offers an attractive environment for comfortable living and real estate investment.',
@@ -67,9 +72,10 @@ export const dhaPhases = [
     label: 'Phase 7',
     title: 'DHA Lahore — Phase 7',
 
-    // ADD DHA PHASE 7 IMAGE HERE
-    // Save as public/images/projects/dha-lahore/phase-7.jpg, then: image: photo('dha-lahore/phase-7.jpg'),
-    image: '',
+    image: phase7Plan,
+    imageKind: 'plan',
+    caption: 'Official master plan, Phase VII',
+    credit: 'Map: DHA Lahore',
 
     description:
       'DHA Phase 7 is a major residential development offering a range of residential plots, houses and commercial opportunities. Designed with modern urban planning, organized sectors, spacious roads and developing community facilities, the phase provides opportunities for property buyers, builders and investors seeking residential development and long-term potential.',
@@ -79,9 +85,10 @@ export const dhaPhases = [
     label: 'Phase 8',
     title: 'DHA Lahore — Phase 8',
 
-    // ADD DHA PHASE 8 IMAGE HERE
-    // Save as public/images/projects/dha-lahore/phase-8.jpg, then: image: photo('dha-lahore/phase-8.jpg'),
-    image: '',
+    image: phase8,
+    imageKind: 'photo',
+    caption: 'Lemniscate Club, Phase 8',
+    credit: 'Photo: DHA Lahore',
 
     description:
       'DHA Phase 8 is a prominent residential and commercial development featuring modern infrastructure, well-planned sectors, luxury residences and diverse investment opportunities. With access to Lahore Ring Road and proximity to Allama Iqbal International Airport, the phase offers residential plots, commercial properties, shopping destinations and premium lifestyle developments.',
@@ -91,9 +98,10 @@ export const dhaPhases = [
     label: 'Phase 9 Town',
     title: 'DHA Lahore — Phase 9 Town',
 
-    // ADD DHA PHASE 9 TOWN IMAGE HERE
-    // Save as public/images/projects/dha-lahore/phase-9-town.jpg, then: image: photo('dha-lahore/phase-9-town.jpg'),
-    image: '',
+    image: phase9TownPlan,
+    imageKind: 'plan',
+    caption: 'Official master plan, DHA Town Phase IX',
+    credit: 'Map: DHA Lahore',
 
     description:
       'DHA Phase 9 Town is a residential development offering well-planned sectors, modern infrastructure and a variety of residential plots and housing opportunities. With organized roads, developing community facilities and convenient connectivity to surrounding areas, Phase 9 Town provides attractive options for families seeking a residential property as well as investors exploring real estate opportunities in DHA Lahore.',
@@ -103,9 +111,10 @@ export const dhaPhases = [
     label: 'Phase 9 Prism',
     title: 'DHA Lahore — Phase 9 Prism',
 
-    // ADD DHA PHASE 9 PRISM IMAGE HERE
-    // Save as public/images/projects/dha-lahore/phase-9-prism.jpg, then: image: photo('dha-lahore/phase-9-prism.jpg'),
-    image: '',
+    image: phase9PrismPlan,
+    imageKind: 'plan',
+    caption: 'Official master plan, Phase IX (Prism)',
+    credit: 'Map: DHA Lahore',
 
     description:
       'DHA Phase 9 Prism is a major residential development in DHA Lahore, planned with modern urban infrastructure, spacious roads, organized residential sectors and designated commercial areas. Offering a variety of residential plot sizes and future commercial opportunities, Phase 9 Prism attracts both end-users and investors looking for property opportunities in one of DHA Lahore’s major expansion projects.',
@@ -115,9 +124,10 @@ export const dhaPhases = [
     label: 'Phase 10',
     title: 'DHA Lahore — Phase 10',
 
-    // ADD DHA PHASE 10 IMAGE HERE
-    // Save as public/images/projects/dha-lahore/phase-10.jpg, then: image: photo('dha-lahore/phase-10.jpg'),
-    image: '',
+    image: phase10Concept,
+    imageKind: 'concept',
+    caption: 'Official concept visual, Phase X',
+    credit: 'Image: DHA Lahore',
 
     description:
       'DHA Phase 10 represents a planned expansion of DHA Lahore, offering potential opportunities for future residential and commercial development. It attracts the attention of property investors interested in exploring early-stage real estate opportunities and the long-term growth potential of DHA’s expanding development network.',

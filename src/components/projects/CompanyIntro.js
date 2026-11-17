@@ -4,9 +4,10 @@ import { Link } from '../../router';
 import Icon from '../icons';
 import { ArrowIcon, Container, Eyebrow, Reveal, RevealImage, ease, motionTokens, revealViewport } from '../ui';
 
-// Two photographs from the portfolio for the collage
-const unionTown = findProject('union-town-lahore').insideImages[0];
-const bahriaOrchard = findProject('bahria-orchard-lahore').insideImages[0];
+// Two images from the portfolio for the collage (official project images)
+const asImage = (project) => ({ src: project.image, alt: project.imageAlt });
+const unionTown = asImage(findProject('union-town-lahore'));
+const bahriaOrchard = asImage(findProject('bahria-orchard-lahore'));
 
 /*
   Company introduction (supplied text) on the Projects page: a photographic collage beside the

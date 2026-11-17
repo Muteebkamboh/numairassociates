@@ -37,6 +37,7 @@ function ProjectDetailPage({ project }) {
         image={project.image}
         imageAlt={project.imageAlt}
         imageIsLogo={project.imageIsLogo}
+        credit={project.credit}
         facts={facts}
         badge={badge}
       />
