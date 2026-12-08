@@ -1,6 +1,8 @@
-import { navLinks, services } from '../data/content';
-import { projects } from '../data/projects';
+import { contactDetails, navLinks, services, socialLinks } from '../data/content';
+import { portfolio } from '../data/projects';
 import { Link } from '../router';
+import BrandIcon from './BrandIcon';
+import Icon from './icons';
 import { Container, Reveal } from './ui';
 
 function FooterColumn({ title, children }) {
@@ -25,11 +27,24 @@ function FooterLink({ href, children }) {
   );
 }
 
+// Phone, WhatsApp and email, each opening the right app
+const contactRows = [
+  { icon: <Icon name="phone" className="h-4 w-4" />, label: contactDetails.phone, href: contactDetails.phoneHref, title: 'Call' },
+  {
+    icon: <BrandIcon name="whatsapp" className="h-4 w-4" />,
+    label: 'WhatsApp',
+    href: contactDetails.whatsappHref,
+    title: 'Chat on WhatsApp',
+    external: true,
+  },
+  { icon: <Icon name="mail" className="h-4 w-4" />, label: contactDetails.email, href: contactDetails.emailHref, title: 'Email' },
+];
+
 function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-ink-line bg-ink pb-10 pt-16 text-ink-text lg:pt-20">
+    <footer className="border-t border-ink-line bg-ink pb-24 pt-16 text-ink-text lg:pb-28 lg:pt-20">
       <Container>
         <Reveal y={16}>
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
@@ -41,6 +56,40 @@ function Footer() {
                 Real estate consultants for plots, property and investment decisions, with
                 transparent guidance from first conversation to final step.
               </p>
+
+              {/* Say hello: direct contact */}
+              <ul className="mt-8 space-y-3 text-[14px]">
+                {contactRows.map((row) => (
+                  <li key={row.title}>
+                    <a
+                      href={row.href}
+                      {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="group inline-flex items-center gap-3 text-ink-text/85 transition-colors duration-300 hover:text-gold"
+                    >
+                      <span className="text-gold">{row.icon}</span>
+                      <span className="break-all">{row.label}</span>
+                      {row.external && <span className="sr-only">(opens in a new tab)</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Social media */}
+              <ul className="mt-7 flex items-center gap-3" aria-label="Numair Associates on social media">
+                {socialLinks.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${social.label} (opens in a new tab)`}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-ink-text/80 transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-ink"
+                    >
+                      <BrandIcon name={social.icon} className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="lg:col-span-2 lg:col-start-6">
@@ -56,8 +105,7 @@ function Footer() {
             <div className="lg:col-span-2">
               <FooterColumn title="Projects">
                 <FooterLink href="/projects">All Projects</FooterLink>
-                <FooterLink href="/projects/dha-lahore">DHA Lahore</FooterLink>
-                {projects.map((project) => (
+                {portfolio.map((project) => (
                   <FooterLink key={project.slug} href={`/projects/${project.slug}`}>
                     {project.name}
                   </FooterLink>
@@ -73,13 +121,6 @@ function Footer() {
                   </FooterLink>
                 ))}
               </FooterColumn>
-              <p className="mt-8 text-[13px] leading-relaxed text-ink-muted">
-                Contact details coming soon —{' '}
-                <Link to="/#contact" className="text-ink-text underline-offset-4 hover:underline">
-                  send an enquiry
-                </Link>
-                .
-              </p>
             </div>
           </div>
 

@@ -131,15 +131,28 @@ function Contact() {
           </Reveal>
 
           <Reveal delay={0.15} x={-40} y={0}>
-            <dl className="mt-14 grid gap-6 border-t border-ink-line pt-8 text-[14px] sm:grid-cols-3 lg:grid-cols-1">
+            <dl className="mt-14 grid gap-6 border-t border-ink-line pt-8 text-[14px] sm:grid-cols-2 lg:grid-cols-1">
               {[
-                ['Email', contactDetails.email],
-                ['Phone', contactDetails.phone],
+                ['Email', contactDetails.email, contactDetails.emailHref],
+                ['Phone', contactDetails.phone, contactDetails.phoneHref],
+                ['WhatsApp', contactDetails.phone, contactDetails.whatsappHref],
                 ['Office', contactDetails.office],
-              ].map(([term, detail]) => (
+              ].map(([term, detail, href]) => (
                 <div key={term}>
                   <dt className="text-[11px] uppercase tracking-label text-ink-muted">{term}</dt>
-                  <dd className="mt-1.5 text-ink-text/80">{detail}</dd>
+                  <dd className="mt-1.5 text-ink-text/80">
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="break-all underline-offset-4 transition-colors duration-300 hover:text-gold hover:underline"
+                      >
+                        {detail}
+                      </a>
+                    ) : (
+                      detail
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

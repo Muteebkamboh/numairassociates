@@ -1,32 +1,16 @@
-import { motion } from 'framer-motion';
 import { ceo } from '../../data/content';
 import { ceoMessage } from '../../data/about';
-import { Link } from '../../router';
 import { PortraitPlaceholder } from '../Leadership';
-import { ArrowIcon, Container, Eyebrow, Reveal, ease, motionTokens, revealViewport } from '../ui';
+import { OutlineButton, Tag } from '../projects/ProjectSections';
+import { Container, Reveal } from '../ui';
 
-// Message from the CEO: framed portrait on the left, a letter-style message on the right
+// Message from the CEO, as on the reference About page: portrait on the left, the message on the right
 function CeoMessage() {
   return (
-    <section className="overflow-hidden bg-ivory py-20 lg:py-32">
-      <Container className="grid gap-16 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-          {/* Offset gold frame behind the photograph */}
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={revealViewport}
-            transition={{ duration: 1.2, delay: 0.4, ease }}
-            className="absolute -bottom-4 -left-3 right-4 top-4 border border-accent/60 sm:-bottom-6 sm:-left-6 sm:right-6 sm:top-6"
-          />
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={revealViewport}
-            transition={{ duration: motionTokens.imageDuration, ease }}
-            className="relative aspect-[4/5] overflow-hidden bg-charcoal"
-          >
+    <section className="bg-ivory py-20 lg:py-28">
+      <Container className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <Reveal className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+          <div className="aspect-[4/5] overflow-hidden rounded-xl bg-charcoal shadow-[0_30px_60px_-40px_rgba(36,35,33,0.55)]">
             {/* Official photograph: src/assets/images/ceo-numair.jpg (see data/content.js) */}
             {ceo.photo ? (
               // The source photo is square and shows a whole desk; this crop centres on Numair
@@ -39,53 +23,36 @@ function CeoMessage() {
             ) : (
               <PortraitPlaceholder />
             )}
-          </motion.div>
-        </div>
+          </div>
+        </Reveal>
 
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div className="lg:col-span-7">
           <Reveal y={16}>
-            <div className="flex items-center gap-4">
-              <span className="h-px w-10 bg-accent" aria-hidden="true" />
-              <Eyebrow className="text-[#8C7550]">CEO Message</Eyebrow>
-            </div>
+            <Tag>CEO Message</Tag>
           </Reveal>
-          <Reveal delay={motionTokens.stagger}>
-            <h2 className="heading-section mt-6">A Message From Our Leadership</h2>
+          <Reveal delay={0.08}>
+            <h2 className="heading-section mt-5 uppercase sm:text-[32px] lg:text-[36px]">A Message From Our Leadership</h2>
           </Reveal>
-
-          {/* Large opening quotation mark, then the message itself */}
-          <Reveal delay={motionTokens.stagger * 2} x={32} y={0}>
-            <div className="relative mt-10">
-              <span
-                aria-hidden="true"
-                className="absolute -left-1 -top-8 font-display text-[88px] font-extrabold leading-none text-accent/30"
-              >
-                “
-              </span>
-              <div className="relative space-y-5 text-[16px] leading-relaxed text-charcoal/75">
-                {ceoMessage.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                ))}
-              </div>
+          <Reveal delay={0.14}>
+            <div className="mt-6 space-y-5 text-[15px] leading-[1.85] text-charcoal/70 sm:text-[16px]">
+              {ceoMessage.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
             </div>
           </Reveal>
 
           {/* Sign-off */}
-          <Reveal delay={motionTokens.stagger * 3}>
-            <div className="mt-10 flex flex-col gap-8 border-t border-charcoal/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <Reveal delay={0.2}>
+            <div className="mt-8 flex flex-col gap-6 border-t border-charcoal/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="heading-card text-[22px]">{ceo.name}</p>
-                <p className="mt-1.5 text-[11px] uppercase tracking-label text-[#8C7550]">
+                <p className="heading-card text-[20px]">{ceo.name}</p>
+                <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-label text-[#8C7550]">
                   CEO — Numair Associates
                 </p>
               </div>
-              <Link
-                to="/#contact"
-                className="group inline-flex items-center gap-4 self-start border border-charcoal/25 px-7 py-4 text-[12px] uppercase tracking-[0.18em] transition-colors duration-300 hover:border-charcoal hover:bg-charcoal hover:text-ivory sm:self-auto"
-              >
-                Get in Touch
-                <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <div>
+                <OutlineButton to="/#contact">Get in Touch</OutlineButton>
+              </div>
             </div>
           </Reveal>
         </div>

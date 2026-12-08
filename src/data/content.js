@@ -53,15 +53,7 @@ function findCeoPhoto() {
 // Paths work from every page: "/#section" jumps to a homepage section; "/about" and "/projects" are pages
 export const navLinks = [
   { label: 'Home', href: '/' },
-  {
-    label: 'Projects',
-    href: '/projects',
-    // Shown as a dropdown in the navbar
-    children: [
-      { label: 'All Projects', href: '/projects' },
-      { label: 'DHA Lahore', href: '/projects/dha-lahore' },
-    ],
-  },
+  { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
   { label: 'Leadership', href: '/#leadership' },
   { label: 'Services', href: '/#services' },
@@ -202,12 +194,33 @@ export const enquiryTypes = [
   'Something else',
 ];
 
-// Contact details are placeholders until the client confirms them
+/*
+  Contact details, as confirmed by Numair Associates. Every Call Now, WhatsApp, email and social
+  link on the site reads from here, so a change made here updates the whole website.
+*/
+const PHONE = '+923181055182'; // international format, digits only after the +
+const WHATSAPP_MESSAGE =
+  'Hello Numair Associates, I am interested in your real estate services. I would like to get more information.';
+
 export const contactDetails = {
-  email: 'Email address to be confirmed',
-  phone: 'Phone number to be confirmed',
+  email: 'propertynumairkhan@gmail.com',
+  phone: '+92 318 1055182',
   office: 'Lahore, Pakistan',
+  phoneHref: `tel:${PHONE}`,
+  emailHref: 'mailto:propertynumairkhan@gmail.com',
+  // Opens a WhatsApp chat (app on phones, WhatsApp Web/desktop on computers) with the message ready
+  whatsappHref: `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
 };
+
+export const socialLinks = [
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/share/1CSCWPLfa6/?mibextid=wwXIfr' },
+  {
+    label: 'Instagram',
+    icon: 'instagram',
+    href: 'https://www.instagram.com/numair_associates?hvrq=MTJjMzJiNjl6ZW9zaQ%3D%3D&utm_source=qr',
+  },
+  { label: 'WhatsApp', icon: 'whatsapp', href: contactDetails.whatsappHref },
+];
 
 export const hero = {
   // HERO BACKGROUND IMAGE: src/assets/images/Hero.png (imported at the top of this file)
@@ -254,6 +267,49 @@ export const propertyCategories = [
 ];
 
 // "Clarity Before Every Property Decision" section
+/*
+  Homepage, below the projects: "Why Numair Associates" and "Your Property Journey".
+  Wording stays within the company introduction (market knowledge, professional guidance,
+  integrity, transparency, a client-focused approach); no figures or awards are claimed.
+*/
+export const whyNumair = [
+  {
+    title: 'Professional Guidance',
+    text: 'Clear, professional advice at every stage, from your first question to your final decision.',
+    icon: 'compass',
+  },
+  {
+    title: 'Market Knowledge',
+    text: 'Informed insight into residential and commercial opportunities across Pakistan’s real estate market.',
+    icon: 'chart',
+  },
+  {
+    title: 'Transparency & Integrity',
+    text: 'Honest information and open communication, so you always know where you stand.',
+    icon: 'seal',
+  },
+  {
+    title: 'Client-Focused Approach',
+    text: 'Recommendations shaped around your requirements, priorities and objectives.',
+    icon: 'handshake',
+  },
+];
+
+export const journeySteps = [
+  {
+    title: 'Understand Your Goals',
+    text: 'We understand your property requirements and investment objectives.',
+  },
+  {
+    title: 'Explore Opportunities',
+    text: 'We help you explore relevant residential and commercial property opportunities.',
+  },
+  {
+    title: 'Make an Informed Decision',
+    text: 'We provide professional guidance to help you move forward confidently.',
+  },
+];
+
 export const consultationSteps = [
   {
     number: '01',

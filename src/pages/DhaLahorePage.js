@@ -1,113 +1,115 @@
 import CtaBanner from '../components/CtaBanner';
 import { prefillEnquiry } from '../components/Contact';
-import ProjectHero from '../components/projects/ProjectHero';
 import ProjectImage from '../components/projects/ProjectImage';
-import { ProjectInfo, ProjectOverview } from '../components/projects/ProjectSections';
-import { Container, Eyebrow, Reveal, motionTokens } from '../components/ui';
-import { dha, dhaPhases } from '../data/dha';
+import {
+  DarkSectionHeader,
+  OutlineButton,
+  PageBanner,
+  ProjectDetails,
+  ProjectOverview,
+} from '../components/projects/ProjectSections';
+import { Container, Reveal } from '../components/ui';
+import { dha, dhaPhases, phaseImageFit } from '../data/dha';
 
-const info = (label) => dha.info.find((item) => item.label === label);
+const enquire = () =>
+  prefillEnquiry({
+    interest: 'Buying a plot or property',
+    message: 'I am interested in property opportunities in DHA Lahore.',
+  });
 
-// How each kind of phase image is framed: photographs fill the frame; plans and the concept
-// visual are shown whole so nothing is cropped away
-const phaseFit = { photo: 'cover', plan: 'plan', concept: 'cover' };
-
-// One phase group: image and text side by side, alternating sides down the page
+// One phase group: image and text side by side, alternating sides on desktop
 function PhaseRow({ phase, index }) {
   const imageFirst = index % 2 === 0;
   return (
     <Reveal
       as="article"
-      className="group grid overflow-hidden rounded-[6px] border border-charcoal/10 bg-ivory shadow-[0_30px_60px_-48px_rgba(36,35,33,0.5)] lg:grid-cols-12"
+      className="grid overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] lg:grid-cols-2"
     >
-      <figure className={`relative overflow-hidden lg:col-span-6 ${imageFirst ? '' : 'lg:order-2'}`}>
+      <figure className={`relative ${imageFirst ? '' : 'lg:order-2'}`}>
         <ProjectImage
           src={phase.image}
           alt={phase.caption || phase.title}
-          fit={phaseFit[phase.imageKind] || 'cover'}
-          className="aspect-[16/10] h-full lg:aspect-auto lg:min-h-[420px]"
-          imgClassName="transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04]"
+          fit={phaseImageFit[phase.imageKind] || 'cover'}
+          className="aspect-[16/10] h-full lg:aspect-auto lg:min-h-[340px]"
         />
         {phase.caption && (
-          <figcaption className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-auto">
-            <span className="bg-ink/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ivory backdrop-blur-sm">
+          <figcaption className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2 sm:bottom-4 sm:left-4">
+            <span className="rounded-full border border-gold/60 bg-ink/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold backdrop-blur-sm">
               {phase.caption}
             </span>
-            <span className="bg-ivory/90 px-2 py-1.5 text-[9px] font-medium uppercase tracking-[0.14em] text-charcoal/70">
+            <span className="rounded-full bg-ivory/90 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-charcoal/70">
               {phase.credit}
             </span>
           </figcaption>
         )}
       </figure>
-      <div className={`relative flex flex-col justify-center p-7 sm:p-10 lg:col-span-6 lg:p-14 ${imageFirst ? '' : 'lg:order-1'}`}>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-6 top-4 select-none text-[88px] font-extrabold leading-none text-charcoal/[0.04] lg:text-[120px]"
-        >
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <div className="flex items-center gap-4">
-          <span className="text-[13px] font-semibold tracking-[0.12em] text-[#8C7550]">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="h-px w-10 bg-accent transition-all duration-500 group-hover:w-16" aria-hidden="true" />
-          <span className="text-[11px] font-semibold uppercase tracking-label text-taupe">{phase.label}</span>
-        </div>
-        <h3 className="mt-6 text-[24px] font-bold uppercase leading-tight tracking-[0.01em] text-charcoal sm:text-[28px]">
+      <div className={`flex flex-col justify-center p-7 sm:p-10 lg:p-12 ${imageFirst ? '' : 'lg:order-1'}`}>
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">{phase.label}</p>
+        <h3 className="mt-3 text-[20px] font-bold uppercase leading-tight tracking-[0.01em] text-ivory sm:text-[24px]">
           {phase.title}
         </h3>
-        <p className="mt-5 text-[15px] leading-relaxed text-charcoal/70 sm:text-[16px]">{phase.description}</p>
+        <p className="mt-4 text-[15px] leading-[1.8] text-ivory/60">{phase.description}</p>
       </div>
     </Reveal>
   );
 }
 
 /*
-  DHA Lahore (/projects/dha-lahore): its own page, with every phase group described directly here.
-  Phases intentionally have no "Learn More" links. Content and images: src/data/dha.js
+  DHA Lahore (/projects/dha-lahore), in the same layout as the other project pages:
+  banner → overview → details → the seven phase groups → enquiry banner.
+  Each phase has an id so the DHA Lahore cards on the Projects page link straight to it.
+  Content and images: src/data/dha.js
 */
 function DhaLahorePage() {
   return (
     <div className="font-display">
-      <ProjectHero
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects', to: '/projects' }, { label: dha.name }]}
-        eyebrow={dha.tagline}
+      <PageBanner
+        image={dha.bannerImage}
+        badge="Defence Housing Authority"
         title={dha.name}
-        image={dha.heroImage}
-        imageAlt={dha.heroImageAlt}
-        imageIsLogo={dha.heroImageIsLogo}
-        facts={[info('Management / Authority'), info('Total Area'), info('Development')]}
-        badge={info('Location')}
-        links={[
-          { label: 'Project Overview', href: '#overview' },
-          { label: 'Explore Phases', href: '#phases' },
-        ]}
+        subtitle={dha.tagline}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects', to: '/projects' }, { label: dha.name }]}
       />
 
-      <ProjectOverview paragraphs={[dha.overview]} />
-      <ProjectInfo items={dha.info} name={dha.name} />
+      <ProjectOverview
+        title={dha.name}
+        paragraphs={[dha.overview]}
+        enquire={enquire}
+        aside={
+          // The client's DHA Lahore logo artwork, shown whole
+          <ProjectImage
+            src={dha.heroImage}
+            alt={dha.heroImageAlt}
+            fit="contain"
+            className="aspect-[16/11] rounded-xl border border-charcoal/10 shadow-[0_30px_60px_-40px_rgba(36,35,33,0.45)]"
+          />
+        }
+      />
 
-      {/* Phases, each described in full on this page */}
-      <section id="phases" className="bg-ivory py-20 lg:py-28">
+      <ProjectDetails
+        items={dha.info}
+        title="Phases of DHA Lahore"
+        paragraphs={[
+          'Discover the different phases of DHA Lahore and explore their residential and commercial property opportunities.',
+        ]}
+        actions={
+          <>
+            <OutlineButton to="/projects/dha-lahore#phases">Explore Phases</OutlineButton>
+            <OutlineButton to="/#contact" onClick={enquire}>
+              Enquire Now
+            </OutlineButton>
+          </>
+        }
+      />
+
+      <section id="phases" className="scroll-mt-20 bg-ink py-20 lg:py-28">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <Reveal y={16}>
-              <Eyebrow className="font-semibold text-[#8C7550]">DHA Lahore Phases</Eyebrow>
-            </Reveal>
-            <Reveal delay={motionTokens.stagger}>
-              <h2 className="heading-section mt-5">Explore DHA Lahore Phases</h2>
-            </Reveal>
-            <Reveal delay={motionTokens.stagger * 2}>
-              <p className="mt-5 text-[15px] leading-relaxed text-charcoal/70">
-                Discover the different phases of DHA Lahore and explore their residential and commercial
-                property opportunities.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-14 space-y-6 lg:mt-20 lg:space-y-8">
+          <DarkSectionHeader tag="DHA Lahore Phases" title="Explore DHA Lahore Phases" />
+          <div className="mt-12 space-y-6 lg:mt-14">
             {dhaPhases.map((phase, index) => (
-              <PhaseRow key={phase.id} phase={phase} index={index} />
+              <div key={phase.id} id={phase.id} className="scroll-mt-24">
+                <PhaseRow phase={phase} index={index} />
+              </div>
             ))}
           </div>
         </Container>
@@ -118,12 +120,7 @@ function DhaLahorePage() {
         title="Explore Property Opportunities in DHA Lahore"
         text="Looking for residential or commercial property in DHA Lahore? Connect with Numair Associates for professional guidance and assistance."
         buttonLabel="Contact Our Team"
-        onClick={() =>
-          prefillEnquiry({
-            interest: 'Buying a plot or property',
-            message: 'I am interested in property opportunities in DHA Lahore.',
-          })
-        }
+        onClick={enquire}
       />
     </div>
   );

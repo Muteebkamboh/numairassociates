@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
@@ -17,7 +18,7 @@ import { usePathname } from './router';
 const routes = {
   '/': { page: HomePage, title: 'Numair Associates — Real Estate Consultants', darkHero: true },
   '/about': { page: AboutPage, title: 'About Us — Numair Associates', darkHero: true },
-  '/projects': { page: ProjectsPage, title: 'Projects — Numair Associates' },
+  '/projects': { page: ProjectsPage, title: 'Projects — Numair Associates', darkHero: true },
   '/projects/dha-lahore': { page: DhaLahorePage, title: 'DHA Lahore — Numair Associates', darkHero: true },
 };
 
@@ -56,6 +57,7 @@ function App() {
           <Page {...route.props} />
         </main>
         <Footer />
+        <FloatingWhatsApp />
       </div>
     </MotionConfig>
   );

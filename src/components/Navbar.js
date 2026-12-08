@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { logo, navLinks, primaryLinks } from '../data/content';
+import { contactDetails, logo, navLinks, primaryLinks } from '../data/content';
 import { Link, usePathname } from '../router';
-import { ArrowIcon } from './ui';
+import Icon from './icons';
 
 // How far (in px) the page must move in one direction before the navbar reacts.
 // This stops it flickering on slow scrolls or tiny trackpad movements.
@@ -87,109 +87,9 @@ function useActiveHref(hrefs, pathname) {
 const isCurrentPage = (href, pathname) =>
   href !== '/' && !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
-function Chevron({ open }) {
-  return (
-    <svg
-      className={`h-3 w-3 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-// Desktop dropdown (e.g. Projects): opens on hover or click; closes on Escape, outside click or page change
-function NavDropdown({ link, isActive, pathname }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  const menuId = `${link.label.toLowerCase()}-menu`;
-
-  useEffect(() => setOpen(false), [pathname]);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const handlePointer = (event) => {
-      if (ref.current && !ref.current.contains(event.target)) setOpen(false);
-    };
-    const handleKey = (event) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('mousedown', handlePointer);
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      document.removeEventListener('mousedown', handlePointer);
-      window.removeEventListener('keydown', handleKey);
-    };
-  }, [open]);
-
-  return (
-    <li ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls={menuId}
-        className={`relative flex items-center gap-1.5 py-2 text-[13px] tracking-[0.04em] transition-colors duration-300 hover:text-ink-text ${
-          isActive ? 'text-ink-text' : 'text-ink-text/75'
-        }`}
-      >
-        {link.label}
-        <Chevron open={open} />
-        <span
-          aria-hidden="true"
-          className={`absolute inset-x-0 -bottom-1 h-px origin-center bg-gold transition-transform duration-300 ${
-            isActive ? 'scale-x-100' : 'scale-x-0'
-          }`}
-        />
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          // The padding keeps the hover area continuous between the label and the panel
-          <div className="absolute left-1/2 top-full -translate-x-1/2 pt-5">
-            <motion.ul
-              id={menuId}
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative w-56 border border-white/10 bg-ink py-2 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)]"
-            >
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gold/70" />
-              {link.children.map((child) => {
-                const isCurrent = pathname === child.href;
-                return (
-                  <li key={child.href}>
-                    <Link
-                      to={child.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={isCurrent ? 'page' : undefined}
-                      className={`group flex items-center justify-between px-5 py-3 text-[13px] tracking-[0.04em] transition-colors duration-300 hover:bg-white/5 hover:text-gold ${
-                        isCurrent ? 'text-gold' : 'text-ink-text/85'
-                      }`}
-                    >
-                      {child.label}
-                      <ArrowIcon className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </motion.ul>
-          </div>
-        )}
-      </AnimatePresence>
-    </li>
-  );
-}
-
 // `transparentAtTop`: the page opens on a dark hero photograph (see App.js)
 function Navbar({ transparentAtTop = true }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [openSubmenu, setOpenSubmenu] = useState(null); // mobile menu: which dropdown is expanded
   const { isHidden, isAtTop } = useHideOnScroll();
   const pathname = usePathname();
   const activeHref = useActiveHref(primaryLinks.map((link) => link.href), pathname);
@@ -198,7 +98,6 @@ function Navbar({ transparentAtTop = true }) {
   // Close the menu whenever the page changes
   useEffect(() => {
     setIsOpen(false);
-    setOpenSubmenu(null);
   }, [pathname]);
 
   // Close the menu with the Escape key
@@ -241,12 +140,9 @@ function Navbar({ transparentAtTop = true }) {
         </Link>
 
         {/* Centre links (desktop) with a champagne-gold indicator under the active section */}
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 lg:flex xl:gap-11">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex xl:gap-11">
           {primaryLinks.map((link) => {
             const isActive = link.href === activeHref || isCurrentPage(link.href, pathname);
-            if (link.children) {
-              return <NavDropdown key={link.href} link={link} isActive={isActive} pathname={pathname} />;
-            }
             return (
               <li key={link.href}>
                 <Link
@@ -269,14 +165,16 @@ function Navbar({ transparentAtTop = true }) {
           })}
         </ul>
 
-        <div className="flex items-center gap-4">
-          <Link
-            to="/#contact"
-            className="group hidden items-center gap-3 rounded-full border border-gold/70 px-6 py-2.5 text-[12px] tracking-[0.06em] text-ink-text transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-ink sm:inline-flex"
+        <div className="flex items-center gap-3 sm:gap-4">
+          {/* CALL US NOW (replaces Book a Consultation); a round phone button on phones */}
+          <a
+            href={contactDetails.phoneHref}
+            aria-label={`Call us now: ${contactDetails.phone}`}
+            className="group inline-flex h-10 w-10 items-center justify-center gap-3 rounded-full border border-gold/70 text-[12px] tracking-[0.06em] text-ink-text transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-ink sm:h-auto sm:w-auto sm:px-6 sm:py-2.5"
           >
-            Book a Consultation
-            <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </Link>
+            <Icon name="phone" className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
+            <span className="hidden sm:inline">CALL US NOW</span>
+          </a>
 
           {/* Mobile and tablet menu control: a plus that turns into a cross */}
           <button
@@ -315,52 +213,16 @@ function Navbar({ transparentAtTop = true }) {
             <ul className="grid gap-x-10 px-5 py-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:px-14 lg:py-10">
               {navLinks.map((link, index) => (
                 <li key={link.href} className="border-b border-white/10">
-                  {link.children ? (
-                    // Tap to show the dropdown's pages
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => setOpenSubmenu((current) => (current === link.href ? null : link.href))}
-                        aria-expanded={openSubmenu === link.href}
-                        className="group flex w-full items-baseline gap-4 py-4 text-left transition-colors duration-300 hover:text-gold"
-                      >
-                        <span className="text-[11px] tracking-label text-gold">0{index + 1}</span>
-                        <span className="font-display text-2xl font-semibold tracking-[-0.02em] lg:text-3xl">
-                          {link.label}
-                        </span>
-                        <span className="ml-auto self-center">
-                          <Chevron open={openSubmenu === link.href} />
-                        </span>
-                      </button>
-                      {openSubmenu === link.href && (
-                        <ul className="-mt-1 space-y-1 pb-4 pl-9">
-                          {link.children.map((child) => (
-                            <li key={child.href}>
-                              <Link
-                                to={child.href}
-                                onClick={closeMenu}
-                                className="flex items-center gap-3 py-2 text-[17px] text-ink-text/80 transition-colors duration-300 hover:text-gold"
-                              >
-                                <span className="h-px w-4 bg-gold/60" aria-hidden="true" />
-                                {child.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </>
-                  ) : (
-                    <Link
-                      to={link.href}
-                      onClick={closeMenu}
-                      className="group flex items-baseline gap-4 py-4 transition-colors duration-300 hover:text-gold"
-                    >
-                      <span className="text-[11px] tracking-label text-gold">0{index + 1}</span>
-                      <span className="font-display text-2xl font-semibold tracking-[-0.02em] lg:text-3xl">
-                        {link.label}
-                      </span>
-                    </Link>
-                  )}
+                  <Link
+                    to={link.href}
+                    onClick={closeMenu}
+                    className="group flex items-baseline gap-4 py-4 transition-colors duration-300 hover:text-gold"
+                  >
+                    <span className="text-[11px] tracking-label text-gold">0{index + 1}</span>
+                    <span className="font-display text-2xl font-semibold tracking-[-0.02em] lg:text-3xl">
+                      {link.label}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,52 +1,65 @@
-import ProjectHero from '../components/projects/ProjectHero';
+import CtaBanner from '../components/CtaBanner';
+import { prefillEnquiry } from '../components/Contact';
 import {
-  ProjectGallery,
-  ProjectInfo,
-  ProjectLocation,
+  OutlineButton,
+  PageBanner,
+  ProjectDetails,
   ProjectOverview,
-  RelatedProjects,
   WhatsInside,
 } from '../components/projects/ProjectSections';
-import { detailImages, relatedProjects } from '../data/projects';
+import { detailImages, directionsUrl } from '../data/projects';
 
-const fact = (info, ...labels) => info.find((item) => labels.includes(item.label));
-
-// Up to three supplied facts for the hero, and the approval (or category) for the image badge
-function heroDetails(info) {
-  const badge = fact(info, 'Approval / NOC') || fact(info, 'Project Category');
-  const facts = [
-    fact(info, 'Developer'),
-    fact(info, 'Total Area', 'Total Land Area'),
-    fact(info, 'Master Planner', 'Project Type', 'Payment Plan'),
-  ].filter(Boolean);
-  return { badge, facts };
-}
-
-// One project's own page (/projects/<slug>); the project comes from src/data/projects.js
+/*
+  One project's own page (/projects/<slug>), following the reference project pages:
+  banner → Project Overview → Project Details + About the Project → What's Inside → enquiry banner.
+  Only the supplied project information is shown (src/data/projects.js).
+*/
 function ProjectDetailPage({ project }) {
   const images = detailImages(project);
-  const { badge, facts } = heroDetails(project.info);
+  const enquire = () =>
+    prefillEnquiry({
+      interest: 'Buying a plot or property',
+      message: `I am interested in ${project.name}. Please share more information.`,
+    });
 
   return (
     <div className="font-display">
-      <ProjectHero
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects', to: '/projects' }, { label: project.name }]}
-        eyebrow={`${project.type} · ${project.shortLocation}`}
+      <PageBanner
+        image={images.banner}
+        imagePosition={project.bannerPosition}
+        badge={project.type}
         title={project.name}
-        intro={project.summary}
-        image={project.image}
-        imageAlt={project.imageAlt}
-        imageIsLogo={project.imageIsLogo}
-        credit={project.credit}
-        facts={facts}
-        badge={badge}
+        subtitle={project.shortLocation}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects', to: '/projects' }, { label: project.name }]}
       />
-      <ProjectOverview paragraphs={project.overview} image={images.overview} />
-      <ProjectInfo items={project.info} name={project.name} />
-      <ProjectLocation project={project} />
-      <WhatsInside features={project.features} visuals={images.inside} name={project.name} />
-      <ProjectGallery images={project.gallery} name={project.name} />
-      <RelatedProjects projects={relatedProjects(project)} />
+
+      <ProjectOverview title={project.name} paragraphs={project.overview.slice(0, 1)} image={images.overview} enquire={enquire} />
+
+      <ProjectDetails
+        items={project.info}
+        title="Location & Opportunities"
+        paragraphs={[...project.overview.slice(1), project.locationNote].filter(Boolean)}
+        listTitle="Key Location Advantages"
+        list={project.locationAdvantages}
+        actions={
+          <>
+            <OutlineButton to="/#contact" onClick={enquire}>
+              Enquire Now
+            </OutlineButton>
+            {project.mapQuery && <OutlineButton to={directionsUrl(project.mapQuery)}>Get Directions</OutlineButton>}
+          </>
+        }
+      />
+
+      <WhatsInside features={project.features} visuals={images.inside} />
+
+      <CtaBanner
+        eyebrow={project.name}
+        title={`Get Expert Guidance on ${project.name}`}
+        text="Our team is ready to help you make an informed decision. Contact Numair Associates for professional guidance on this project."
+        buttonLabel="Enquire Now"
+        onClick={enquire}
+      />
     </div>
   );
 }

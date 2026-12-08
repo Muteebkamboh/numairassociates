@@ -5,6 +5,9 @@ import PlotGuide from '../components/PlotGuide';
 import Leadership from '../components/Leadership';
 import Consultation from '../components/Consultation';
 import Projects from '../components/Projects';
+import WhyNumair from '../components/WhyNumair';
+import PropertyJourney from '../components/PropertyJourney';
+import StartConversation from '../components/StartConversation';
 import Services from '../components/Services';
 import Contact from '../components/Contact';
 
@@ -19,6 +22,10 @@ function HomePage() {
       <Stats />
       <Philosophy />
       <Projects />
+      {/* Below the projects: why Numair Associates, the property journey and a call to talk */}
+      <WhyNumair />
+      <PropertyJourney />
+      <StartConversation />
       <Services />
       <PlotGuide />
       <Leadership />

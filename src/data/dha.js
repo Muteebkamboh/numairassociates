@@ -25,10 +25,12 @@ export const dha = {
   name: 'DHA Lahore',
   tagline: 'A Legacy of Premium Living and Real Estate Opportunities',
 
-  // HERO IMAGE: src/images/DHA Lahore.jpeg (logo artwork, shown whole on a light panel)
+  // LOGO: src/images/DHA Lahore.jpeg (logo artwork, shown whole beside the overview)
   heroImage: dhaLahoreLogo,
   heroImageIsLogo: true,
   heroImageAlt: 'DHA Lahore logo',
+  // PAGE BANNER: official DHA Lahore photograph (The Defence Club, J-Sector, Phase I)
+  bannerImage: phase1to5,
 
   overview:
     'DHA Lahore is one of Pakistan’s most prestigious residential and commercial developments, managed by the Defence Housing Authority (DHA). Spanning approximately 160,000 Kanal across multiple phases, DHA Lahore offers a premium lifestyle with modern infrastructure, well-planned residential and commercial sectors, educational institutions, healthcare facilities, shopping destinations, parks and recreational facilities. Known for its high standards of development, secure environment and excellent connectivity, DHA Lahore provides outstanding opportunities for comfortable living, business, and real estate investment.',
@@ -38,6 +40,24 @@ export const dha = {
     { label: 'Location', value: 'DHA Lahore, Pakistan' },
     { label: 'Development', value: 'Multiple Phases' },
   ],
+};
+
+/*
+  DHA Lahore as the eighth card in the project listings (Projects page and homepage).
+  Its Learn More opens /projects/dha-lahore. The summary is condensed from the overview above.
+*/
+export const dhaCard = {
+  slug: 'dha-lahore',
+  name: 'DHA Lahore',
+  type: 'Residential & Commercial',
+  city: 'Lahore',
+  shortLocation: 'Multiple Phases, Lahore',
+  // CARD IMAGE: official DHA Lahore photograph (The Defence Club, J-Sector, Phase I)
+  image: phase1to5,
+  imageAlt: 'The Defence Club, J-Sector, Phase I, DHA Lahore',
+  credit: 'Image: DHA Lahore',
+  summary:
+    'One of Pakistan\u2019s most prestigious residential and commercial developments, managed by the Defence Housing Authority across multiple phases.',
 };
 
 export const dhaPhases = [
@@ -133,3 +153,22 @@ export const dhaPhases = [
       'DHA Phase 10 represents a planned expansion of DHA Lahore, offering potential opportunities for future residential and commercial development. It attracts the attention of property investors interested in exploring early-stage real estate opportunities and the long-term growth potential of DHA’s expanding development network.',
   },
 ];
+
+// How each kind of phase image is framed: photographs fill the frame; master plans are shown whole
+export const phaseImageFit = { photo: 'cover', plan: 'plan', concept: 'cover' };
+
+/*
+  The seven phase groups as cards for the DHA LAHORE tab (Projects page and homepage).
+  Each card opens its own phase on the DHA Lahore page (/projects/dha-lahore#<phase id>).
+*/
+export const dhaPhaseCards = dhaPhases.map((phase) => ({
+  slug: phase.id,
+  href: `/projects/dha-lahore#${phase.id}`,
+  name: phase.title,
+  type: 'DHA Lahore',
+  shortLocation: phase.label,
+  summary: phase.description,
+  image: phase.image,
+  imageAlt: phase.caption,
+  imageFit: phaseImageFit[phase.imageKind] || 'cover',
+}));

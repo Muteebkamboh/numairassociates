@@ -5,12 +5,13 @@ import { ArrowIcon, Container, Eyebrow, Reveal, RevealImage, motionTokens } from
   Closing invitation used at the end of inner pages: a contained dark photographic banner on a
   sand ground. `onClick` can pre-fill the enquiry form (see prefillEnquiry in Contact.js).
   `image` is optional; without it the banner is plain charcoal with a soft gold glow.
+  `rounded` gives the banner rounded corners (used on the About page).
 */
-function CtaBanner({ eyebrow, title, text, buttonLabel, to = '/#contact', onClick, image }) {
+function CtaBanner({ eyebrow, title, text, buttonLabel, to = '/#contact', onClick, image, rounded = false }) {
   return (
     <section className="bg-sand py-16 lg:py-24">
       <Container>
-        <div className="relative isolate overflow-hidden bg-ink text-ink-text">
+        <div className={`relative isolate overflow-hidden bg-ink text-ink-text ${rounded ? 'rounded-xl' : ''}`}>
           {image ? (
             <>
               <RevealImage src={image} alt="" className="absolute inset-0 -z-20 bg-ink" imgClassName="object-[center_45%]" />

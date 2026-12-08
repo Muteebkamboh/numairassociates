@@ -25,6 +25,7 @@ function AboutPage() {
         eyebrow="What We Do"
         title="Services Designed Around Your Property Goals"
         intro="From initial consultation to exploring the right property opportunity, our services are designed to make every step clearer and more confident."
+        variant="dark"
       />
       <WhyChooseUs />
       <ClientExperiences />
@@ -34,6 +35,7 @@ function AboutPage() {
         text="Whether you are exploring a property, considering an investment, or simply need professional guidance, our team is here to help you take the next step with confidence."
         buttonLabel="Book a Consultation"
         image={ctaImage}
+        rounded
       />
     </>
   );

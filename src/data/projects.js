@@ -7,9 +7,11 @@
   Official images, used with Numair Associates' permission, live in
   src/assets/images/projects/<project-slug>/ and are imported below. Each one keeps its source
   in `credit`, shown discreetly beside the image.
-  - `image`         main image: the All Projects card and the top of the project's page
-  - `insideImages`  further photographs for the project's own page (overview / What's Inside)
-  - `gallery`       extra images such as official master plans (`fit: 'plan'` shows them whole)
+  - `image`         main image: the project card, the banner and the overview on the project's page
+  - `insideImages`  further photographs, shown under "What's Inside" on the project's page
+  - `gallery`       extra images such as official master plans (`fit: 'plan'` shows them whole),
+                    also shown under "What's Inside"
+  - `bannerPosition` optional focal point for the page banner crop (CSS object-position)
   Image priority: 1) official images found online, 2) the client's photographs in src/images/
   for projects without one, 3) a neutral "photograph coming soon" placeholder.
   `imageIsLogo: true` shows logo artwork whole on a light panel instead of cropping it.
@@ -25,11 +27,10 @@ import unionTownBoulevard from '../assets/images/projects/union-town-lahore/unio
 import unionTownLocationMap from '../assets/images/projects/union-town-lahore/union-town-location-map.jpg';
 // Bahria Orchard — official image from Bahria Town (bahriatown.com)
 import bahriaOrchardEntrance from '../assets/images/projects/bahria-orchard-lahore/bahria-orchard-entrance.jpg';
+import { dhaCard } from './dha';
 // Projects without an official image online use the client's photographs from src/images/
-import lahoreSmartCityLogo from '../images/Lahore smart city.jpeg';
-import lahoreSmartCityInside from '../images/Lahore smart city inside..jpeg';
-import capitalSmartCityLogo from '../images/Smart City Capital.jpeg';
-import capitalSmartCityInside from '../images/Smart City Capital inside.jpeg';
+import lahoreSmartCityAerial from '../images/Lahore smart city inside..jpeg';
+import capitalSmartCityAerial from '../images/Smart City Capital inside.jpeg';
 import irisTowerImage from '../images/IRIS tower.jpeg';
 import irisTowerInside from '../images/IRIS tower inside.jpeg';
 import hsPrimeTowerImage from '../images/Hs prime tower.jpeg';
@@ -62,15 +63,13 @@ export const projects = [
     city: 'Lahore',
     shortLocation: 'GT Road, Lahore',
 
-    // MAIN IMAGE — no official image could be sourced online, so the client's own images are used
-    // (src/images/Lahore smart city.jpeg is logo artwork, shown whole; the inside photograph is
-    // used on the project's page). To replace them, import an official image and update these lines.
-    image: lahoreSmartCityLogo,
-    imageIsLogo: true,
-    imageAlt: 'Lahore Smart City logo',
-    insideImages: [{ src: lahoreSmartCityInside, alt: 'Aerial view of Lahore Smart City' }],
+    // MAIN IMAGE — no official image could be sourced online, so the client's own aerial view from
+    // src/images/ is used (the logo artwork did not fit the photo cards). To replace it, import an
+    // official image and update these lines.
+    image: lahoreSmartCityAerial,
+    imageAlt: 'Aerial view of Lahore Smart City',
+    insideImages: [],
     gallery: [],
-    mapImage: '',
 
     summary:
       'Pakistan’s second smart city by Habib Rafiq (Pvt.) Ltd., spread across approximately 20,000 Kanal and approved by the LDA.',
@@ -120,7 +119,6 @@ export const projects = [
         fit: 'plan',
       },
     ],
-    mapImage: '',
 
     summary:
       'A modern residential and commercial development by Al-Kabir Developers, opposite Lake City on Main Raiwind Road.',
@@ -156,15 +154,13 @@ export const projects = [
     city: 'Islamabad – Rawalpindi',
     shortLocation: 'M-2 Motorway, Rawalpindi',
 
-    // MAIN IMAGE — no official image could be sourced online, so the client's own images are used
-    // (src/images/Smart City Capital.jpeg is logo artwork, shown whole; the inside photograph is
-    // used on the project's page). To replace them, import an official image and update these lines.
-    image: capitalSmartCityLogo,
-    imageIsLogo: true,
-    imageAlt: 'Capital Smart City logo',
-    insideImages: [{ src: capitalSmartCityInside, alt: 'Aerial view of Capital Smart City' }],
+    // MAIN IMAGE — no official image could be sourced online, so the client's own aerial view from
+    // src/images/ is used (the logo artwork did not fit the photo cards). To replace it, import an
+    // official image and update these lines.
+    image: capitalSmartCityAerial,
+    imageAlt: 'Aerial view of Capital Smart City',
+    insideImages: [],
     gallery: [],
-    mapImage: '',
 
     summary:
       'Pakistan’s first smart city, near the New Islamabad International Airport on the M-2 Lahore–Islamabad Motorway.',
@@ -200,10 +196,10 @@ export const projects = [
     // MAIN IMAGE — no official image of IRIS Tower could be sourced online, so the client's own
     // photographs from src/images/ are used (IRIS tower.jpeg and IRIS tower inside.jpeg).
     image: irisTowerImage,
+    bannerPosition: 'center 65%',
     imageAlt: 'IRIS Tower, a mixed-use high-rise in Al Kabir Downtown, Lahore',
     insideImages: [{ src: irisTowerInside, alt: 'Designated kids’ play area inside IRIS Tower' }],
     gallery: [],
-    mapImage: '',
 
     summary:
       'A premium mixed-use high-rise in Al Kabir Downtown, Lahore, combining apartments with commercial retail spaces.',
@@ -253,7 +249,6 @@ export const projects = [
         fit: 'plan',
       },
     ],
-    mapImage: '',
 
     summary:
       'A residential and commercial community of approximately 1,500 Kanal at Abdul Sattar Edhi Road and Main Pine Avenue.',
@@ -305,7 +300,6 @@ export const projects = [
     credit: 'Image: Bahria Town',
     insideImages: [],
     gallery: [],
-    mapImage: '',
 
     summary:
       'An established residential and commercial housing project by Bahria Town (Pvt.) Ltd. on Main Raiwind Road, Lahore.',
@@ -344,10 +338,10 @@ export const projects = [
     // MAIN IMAGE — no official image could be sourced online, so the client's own photographs from
     // src/images/ are used (Hs prime tower.jpeg and Hs prime tower inside.jpeg).
     image: hsPrimeTowerImage,
+    bannerPosition: 'center 30%',
     imageAlt: 'HS Prime Tower, a mixed-use high-rise on Main Airport Road, Lahore',
     insideImages: [{ src: hsPrimeTowerInside, alt: 'Aerial view of a roundabout and residential streets' }],
     gallery: [],
-    mapImage: '',
 
     summary:
       'A mixed-use high-rise by Hafiz Sajjad Builders on Main Airport Road, facing DHA Phase 8, with apartments, hotel suites and commercial spaces.',
@@ -379,48 +373,31 @@ export const projects = [
 
 export const findProject = (slug) => projects.find((project) => project.slug === slug);
 
-// Up to three other projects for "Explore More Opportunities": same type first, then same city
-export function relatedProjects(project, count = 3) {
-  const score = (other) => (other.type === project.type ? 2 : 0) + (other.city === project.city ? 1 : 0);
-  return projects
-    .filter((other) => other.slug !== project.slug)
-    .map((other, index) => ({ other, index }))
-    .sort((a, b) => score(b.other) - score(a.other) || a.index - b.index)
-    .slice(0, count)
-    .map(({ other }) => other);
-}
+// Every project with its own listing in the footer: the seven projects plus DHA Lahore
+export const portfolio = [...projects, dhaCard];
 
 /*
-  Images for a project's own page, so each photograph appears only once below the top section:
-  - overview: the main photograph, or the first inside photograph when the main image is a logo
-              (or missing)
-  - inside:   the remaining inside photographs, for "What's Inside"
+  Images for a project's own page:
+  - banner / overview: the main photograph (or the first inside photograph if the main image is
+                       a logo or missing)
+  - inside:            the remaining inside photographs and gallery images, for "What's Inside"
 */
 export function detailImages(project) {
-  const inside = project.insideImages || [];
-  if (project.image && !project.imageIsLogo) {
-    return { overview: { src: project.image, alt: project.imageAlt, credit: project.credit }, inside };
-  }
-  return { overview: inside[0] || null, inside: inside.slice(1) };
+  const photos = project.insideImages || [];
+  const main =
+    project.image && !project.imageIsLogo
+      ? { src: project.image, alt: project.imageAlt, credit: project.credit }
+      : photos[0] || null;
+  const rest = main && photos[0] === main ? photos.slice(1) : photos;
+  return { banner: main && main.src, overview: main, inside: [...rest, ...(project.gallery || [])] };
 }
 
-// Google Maps, based on the supplied address (no coordinates are assumed)
+// Google Maps directions to the supplied address (no coordinates are assumed)
 export const directionsUrl = (query) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
-export const mapEmbedUrl = (query) => `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
-export const mapSearchUrl = (query) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
-// Company introduction, supplied by Numair Associates (shown on the Projects page)
+// Company introduction, supplied by Numair Associates (shown on the About page)
 export const companyIntro = [
   'Numair Associates is a professional real estate agency committed to providing reliable property solutions and valuable investment opportunities across Pakistan’s dynamic real estate market. We specialize in residential and commercial real estate, helping clients make informed decisions through market knowledge, professional guidance and a client-focused approach.',
   'Our mission is to build lasting relationships through integrity, transparency and professionalism. Whether you are looking to buy, sell or invest in real estate, Numair Associates is dedicated to making your real estate journey smooth, secure, and rewarding.',
-];
-
-// The qualities named in the company introduction above, shown as short highlights
-export const companyPillars = [
-  { title: 'Residential & Commercial', text: 'Specialist guidance across both property markets.', icon: 'building' },
-  { title: 'Market Knowledge', text: 'Informed decisions grounded in market understanding.', icon: 'chart' },
-  { title: 'Professional Guidance', text: 'Support whether you buy, sell or invest.', icon: 'handshake' },
-  { title: 'Client-Focused', text: 'Lasting relationships built on integrity and transparency.', icon: 'seal' },
 ];

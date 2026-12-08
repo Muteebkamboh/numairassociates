@@ -1,77 +1,56 @@
-import { motion } from 'framer-motion';
-import Breadcrumb from '../components/projects/Breadcrumb';
-import CompanyIntro from '../components/projects/CompanyIntro';
-import ProjectBrowser from '../components/projects/ProjectBrowser';
-import { Container, ease } from '../components/ui';
-import { projects } from '../data/projects';
+import ProjectTabs from '../components/projects/ProjectTabs';
+import { PageBanner } from '../components/projects/ProjectSections';
+import { Container, Eyebrow, Reveal, motionTokens } from '../components/ui';
+import { findProject } from '../data/projects';
 
-const TITLE = 'Projects';
+// Banner photograph: one of the portfolio's own aerial views
+const bannerImage = findProject('capital-smart-city-islamabad')?.image;
 
 /*
-  Projects page (/projects), following the client's reference: a warm-white header with a large
-  centred PROJECTS title and breadcrumb, a search and filter bar, then the project grid.
-  The whole page uses the homepage hero's Montserrat. Project data: src/data/projects.js
+  Projects page (/projects), following the reference portfolio page: a compact "Our Projects"
+  banner, then "Featured Real Estate Projects" with ALL PROJECTS | DHA LAHORE category tabs.
+  Project data: src/data/projects.js; DHA Lahore phases: src/data/dha.js.
 */
 function ProjectsPage() {
   return (
     <div className="font-display">
-      <section className="relative isolate overflow-hidden bg-ivory pb-14 pt-16 text-center sm:pt-20 lg:pb-20 lg:pt-24">
-        {/* Soft gold light above the title */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(201,169,110,0.20),transparent_70%)]"
-        />
+      <PageBanner
+        image={bannerImage}
+        title="Our Projects"
+        subtitle="Explore Pakistan’s finest real estate developments — trusted partnerships, premium locations."
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects' }]}
+      />
+
+      {/* Featured real estate projects, with category tabs */}
+      <section aria-labelledby="featured-projects-heading" className="bg-ivory py-20 lg:py-28">
         <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease }}
-            className="flex items-center justify-center gap-4"
-          >
-            <span className="h-px w-10 bg-accent" aria-hidden="true" />
-            <p className="text-[11px] font-semibold uppercase tracking-label text-[#8C7550]">Numair Associates · Portfolio</p>
-            <span className="h-px w-10 bg-accent" aria-hidden="true" />
-          </motion.div>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-6">
+              <Reveal y={16}>
+                <div className="flex items-center gap-4">
+                  <span className="h-px w-10 bg-accent" aria-hidden="true" />
+                  <Eyebrow className="font-semibold text-[#8C7550]">What We Offer</Eyebrow>
+                </div>
+              </Reveal>
+              <Reveal delay={motionTokens.stagger}>
+                <h2 id="featured-projects-heading" className="heading-section mt-6">
+                  Featured Real Estate Projects
+                </h2>
+              </Reveal>
+            </div>
+            <Reveal delay={motionTokens.stagger * 2} className="lg:col-span-5 lg:col-start-8">
+              <p className="text-[15px] leading-relaxed text-charcoal/70">
+                From smart cities to luxury high-rises, Numair Associates brings you carefully
+                selected real estate projects and promising investment opportunities across Pakistan.
+              </p>
+            </Reveal>
+          </div>
 
-          {/* Each letter rises in turn */}
-          <h1
-            aria-label={TITLE}
-            className="mt-6 text-[60px] font-extrabold uppercase leading-[0.9] tracking-[-0.035em] text-charcoal min-[400px]:text-[68px] sm:text-[110px] lg:text-[148px]"
-          >
-            {TITLE.split('').map((letter, index) => (
-              <motion.span
-                key={`${letter}-${index}`}
-                aria-hidden="true"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1 + index * 0.05, ease }}
-                className="inline-block"
-              >
-                {letter}
-              </motion.span>
-            ))}
-          </h1>
-
-          <motion.span
-            aria-hidden="true"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, delay: 0.6, ease }}
-            className="mx-auto mt-7 block h-[3px] w-20 bg-gold"
-          />
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.7, ease }}
-            className="mt-6"
-          >
-            <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Projects' }]} />
-          </motion.div>
+          <Reveal delay={0.25} className="mt-12">
+            <ProjectTabs idPrefix="projects-page" />
+          </Reveal>
         </Container>
       </section>
-
-      <ProjectBrowser projects={projects} />
-      <CompanyIntro />
     </div>
   );
 }

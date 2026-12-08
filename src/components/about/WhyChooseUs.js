@@ -1,62 +1,43 @@
 import { whyChooseUs } from '../../data/about';
-import { Link } from '../../router';
 import Icon from '../icons';
-import { ArrowIcon, Container, Eyebrow, Reveal, motionTokens } from '../ui';
+import { OutlineButton, Tag } from '../projects/ProjectSections';
+import { Container, Reveal, motionTokens } from '../ui';
 
-// "Our edge": heading, short introduction and a button on the left; four feature cards on the right
+// "Our edge", as the reference's "Why are we different?": heading, introduction and a button on
+// the left; the four points as a simple icon list on the right
 function WhyChooseUs() {
   return (
-    <section className="bg-ivory py-20 lg:py-32">
-      <Container className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <section className="bg-paper py-20 lg:py-28">
+      <Container className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-5">
           <Reveal y={16}>
-            <div className="flex items-center gap-4">
-              <span className="h-px w-10 bg-accent" aria-hidden="true" />
-              <Eyebrow className="text-[#8C7550]">Our Edge</Eyebrow>
-            </div>
+            <Tag>Our Edge</Tag>
           </Reveal>
-          <Reveal delay={motionTokens.stagger}>
-            <h2 className="heading-section mt-6">A Better Perspective on Every Property Decision.</h2>
+          <Reveal delay={0.08}>
+            <h2 className="heading-section mt-5 uppercase sm:text-[32px] lg:text-[36px]">
+              A Better Perspective on Every Property Decision.
+            </h2>
           </Reveal>
-          <Reveal delay={motionTokens.stagger * 2}>
-            <p className="mt-7 max-w-md text-[16px] leading-relaxed text-charcoal/70">
+          <Reveal delay={0.14}>
+            <p className="mt-6 text-[15px] leading-[1.85] text-charcoal/70 sm:text-[16px]">
               Choosing a property is about more than a single transaction. Our approach combines
               honest advice, careful research and a genuine interest in what is right for you.
             </p>
-            <Link
-              to="/#contact"
-              className="group mt-10 inline-flex items-center gap-4 bg-charcoal px-7 py-4 text-[12px] uppercase tracking-[0.18em] text-ivory transition-colors duration-300 hover:bg-charcoal/85"
-            >
-              Contact Us
-              <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            <div className="mt-8">
+              <OutlineButton to="/#contact">Contact Us</OutlineButton>
+            </div>
           </Reveal>
         </div>
 
-        {/* Four feature cards; on hover a card turns charcoal with a gold icon */}
-        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
+        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7">
           {whyChooseUs.map((item, index) => (
-            <Reveal
-              key={item.title}
-              as="li"
-              delay={index * motionTokens.stagger}
-              className={index % 2 === 1 ? 'sm:mt-8' : ''}
-            >
-              <div className="group flex h-full flex-col border border-charcoal/10 bg-paper p-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-charcoal hover:bg-charcoal lg:p-9">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 text-[#8C7550] transition-colors duration-500 group-hover:border-gold group-hover:text-gold">
-                    <Icon name={item.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="font-display text-[12px] font-semibold tracking-[0.12em] text-taupe transition-colors duration-500 group-hover:text-gold">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h3 className="heading-card mt-10 text-[20px] transition-colors duration-500 group-hover:text-ivory sm:text-[21px]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-charcoal/70 transition-colors duration-500 group-hover:text-ivory/70">
-                  {item.text}
-                </p>
+            <Reveal key={item.title} as="li" delay={index * motionTokens.stagger} className="flex gap-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ivory">
+                <Icon name={item.icon} className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="heading-card text-[17px] uppercase tracking-[0.02em]">{item.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-charcoal/65">{item.text}</p>
               </div>
             </Reveal>
           ))}
