@@ -1,5 +1,4 @@
 import CtaBanner from '../components/CtaBanner';
-import { prefillEnquiry } from '../components/Contact';
 import {
   OutlineButton,
   PageBanner,
@@ -7,6 +6,7 @@ import {
   ProjectOverview,
   WhatsInside,
 } from '../components/projects/ProjectSections';
+import { projectEnquiryHref } from '../data/content';
 import { detailImages, directionsUrl } from '../data/projects';
 
 /*
@@ -16,24 +16,21 @@ import { detailImages, directionsUrl } from '../data/projects';
 */
 function ProjectDetailPage({ project }) {
   const images = detailImages(project);
-  const enquire = () =>
-    prefillEnquiry({
-      interest: 'Buying a plot or property',
-      message: `I am interested in ${project.name}. Please share more information.`,
-    });
+  // Every Enquire Now button opens WhatsApp with this project named in the message
+  const enquireHref = projectEnquiryHref(project.name);
 
   return (
     <div className="font-display">
       <PageBanner
         image={images.banner}
-        imagePosition={project.bannerPosition}
+        imagePosition={images.bannerPosition}
         badge={project.type}
         title={project.name}
         subtitle={project.shortLocation}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects', to: '/projects' }, { label: project.name }]}
       />
 
-      <ProjectOverview title={project.name} paragraphs={project.overview.slice(0, 1)} image={images.overview} enquire={enquire} />
+      <ProjectOverview title={project.name} paragraphs={project.overview.slice(0, 1)} image={images.overview} enquireHref={enquireHref} />
 
       <ProjectDetails
         items={project.info}
@@ -43,7 +40,7 @@ function ProjectDetailPage({ project }) {
         list={project.locationAdvantages}
         actions={
           <>
-            <OutlineButton to="/#contact" onClick={enquire}>
+            <OutlineButton to={enquireHref}>
               Enquire Now
             </OutlineButton>
             {project.mapQuery && <OutlineButton to={directionsUrl(project.mapQuery)}>Get Directions</OutlineButton>}
@@ -58,7 +55,7 @@ function ProjectDetailPage({ project }) {
         title={`Get Expert Guidance on ${project.name}`}
         text="Our team is ready to help you make an informed decision. Contact Numair Associates for professional guidance on this project."
         buttonLabel="Enquire Now"
-        onClick={enquire}
+        to={enquireHref}
       />
     </div>
   );

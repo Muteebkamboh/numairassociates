@@ -1,5 +1,4 @@
 import CtaBanner from '../components/CtaBanner';
-import { prefillEnquiry } from '../components/Contact';
 import ProjectImage from '../components/projects/ProjectImage';
 import {
   DarkSectionHeader,
@@ -9,13 +8,11 @@ import {
   ProjectOverview,
 } from '../components/projects/ProjectSections';
 import { Container, Reveal } from '../components/ui';
+import { projectEnquiryHref } from '../data/content';
 import { dha, dhaPhases, phaseImageFit } from '../data/dha';
 
-const enquire = () =>
-  prefillEnquiry({
-    interest: 'Buying a plot or property',
-    message: 'I am interested in property opportunities in DHA Lahore.',
-  });
+// Enquiry buttons open WhatsApp with DHA Lahore named in the message
+const enquireHref = projectEnquiryHref(dha.name);
 
 // One phase group: image and text side by side, alternating sides on desktop
 function PhaseRow({ phase, index }) {
@@ -74,7 +71,7 @@ function DhaLahorePage() {
       <ProjectOverview
         title={dha.name}
         paragraphs={[dha.overview]}
-        enquire={enquire}
+        enquireHref={enquireHref}
         aside={
           // The client's DHA Lahore logo artwork, shown whole
           <ProjectImage
@@ -95,7 +92,7 @@ function DhaLahorePage() {
         actions={
           <>
             <OutlineButton to="/projects/dha-lahore#phases">Explore Phases</OutlineButton>
-            <OutlineButton to="/#contact" onClick={enquire}>
+            <OutlineButton to={enquireHref}>
               Enquire Now
             </OutlineButton>
           </>
@@ -120,7 +117,7 @@ function DhaLahorePage() {
         title="Explore Property Opportunities in DHA Lahore"
         text="Looking for residential or commercial property in DHA Lahore? Connect with Numair Associates for professional guidance and assistance."
         buttonLabel="Contact Our Team"
-        onClick={enquire}
+        to={enquireHref}
       />
     </div>
   );

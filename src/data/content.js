@@ -50,25 +50,38 @@ function findCeoPhoto() {
   return files.length ? images(files[0]) : null;
 }
 
-// Paths work from every page: "/#section" jumps to a homepage section; "/about" and "/projects" are pages
+// Paths work from every page: "/#section" jumps to a homepage section; the others are pages.
+// The navbar (desktop row and mobile menu) shows these links, in this order.
 export const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Construction', href: '/construction' },
+  { label: 'News', href: '/news' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/#contact' },
+];
+
+// The footer's "Explore" column keeps its own list (it also links to the Leadership section)
+export const footerLinks = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
+  { label: 'Construction', href: '/construction' },
+  { label: 'News', href: '/news' },
+  { label: 'FAQ', href: '/faq' },
   { label: 'Leadership', href: '/#leadership' },
   { label: 'Services', href: '/#services' },
   { label: 'Contact', href: '/#contact' },
 ];
-
-// The links shown in the centre of the navbar on desktop; the full list lives in the mobile menu
-export const primaryLinks = navLinks.filter((link) => link.href !== '/#leadership');
 
 /*
   Statistics: ILLUSTRATIVE design placeholders, not verified business figures.
   Edit `value`, `suffix` and `label` once the client confirms real numbers.
 */
 export const stats = [
-  { value: 1, suffix: '+', label: 'Years of Vision', icon: 'compass' },
+  { value: 4, suffix: '+', label: 'Years of Vision', icon: 'compass' },
   { value: 6, suffix: '+', label: 'Selected Projects', icon: 'building' },
   { value: 6, suffix: '', label: 'Core Services', icon: 'layers' },
   { value: 100, suffix: '%', label: 'Commitment to Quality', icon: 'seal' },
@@ -211,6 +224,24 @@ export const contactDetails = {
   // Opens a WhatsApp chat (app on phones, WhatsApp Web/desktop on computers) with the message ready
   whatsappHref: `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
 };
+
+/*
+  Enquiry buttons (Enquire Now, Send Enquiry, service "Enquire" cards) open WhatsApp on the same
+  number as the floating WhatsApp button, with a message ready to send:
+  - a project:        "Hello Numair Associates, I am interested in <Project>. Please share more details."
+  - general enquiry:  "Hello Numair Associates, I would like to know more about your real estate services."
+  wa.me opens the WhatsApp app on phones and WhatsApp Web / the desktop app on computers.
+*/
+export const whatsappLink = (message) => `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(message)}`;
+
+export const GENERAL_ENQUIRY_MESSAGE =
+  'Hello Numair Associates, I would like to know more about your real estate services.';
+export const generalEnquiryHref = whatsappLink(GENERAL_ENQUIRY_MESSAGE);
+
+// "Union Town, Lahore" is written "Union Town Lahore" in the message
+export const projectEnquiryMessage = (projectName) =>
+  `Hello Numair Associates, I am interested in ${projectName.replace(/,\s*/g, ' ')}. Please share more details.`;
+export const projectEnquiryHref = (projectName) => whatsappLink(projectEnquiryMessage(projectName));
 
 export const socialLinks = [
   { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/share/1CSCWPLfa6/?mibextid=wwXIfr' },

@@ -22,6 +22,9 @@ function ProjectCard({ project, number }) {
           src={project.image}
           alt={project.imageAlt}
           fit={project.imageFit || (project.imageIsLogo ? 'contain' : 'cover')}
+          position={project.imagePosition}
+          zoom={project.imageZoom}
+          zoomOrigin={project.imageZoomOrigin}
           className="aspect-[4/3]"
           imgClassName="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]"
         />

@@ -1,15 +1,17 @@
-import { services } from '../data/content';
-import { Link } from '../router';
+import { generalEnquiryHref, services } from '../data/content';
 import Icon from './icons';
 import { DarkSectionHeader } from './projects/ProjectSections';
 import { ArrowIcon, Container, Reveal, SectionHeader } from './ui';
 
+// Each service card's "Enquire" opens WhatsApp with the general enquiry message
 function ServiceCard({ service }) {
   return (
     // The hover lift lives on this inner element, so it never fights the scroll reveal
-    <Link
-      to="/#contact"
-      aria-label={`${service.title}: enquire about this service`}
+    <a
+      href={generalEnquiryHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${service.title}: enquire on WhatsApp (opens in a new tab)`}
       className="group flex h-full flex-col border border-charcoal/10 bg-ivory p-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-charcoal/25 hover:bg-paper sm:p-10 lg:p-9 xl:p-10"
     >
       <div className="flex items-start justify-between">
@@ -29,16 +31,18 @@ function ServiceCard({ service }) {
         Enquire
         <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </span>
-    </Link>
+    </a>
   );
 }
 
 // About page version: simple rounded cards on a dark ground, as on the reference About page
 function DarkServiceCard({ service }) {
   return (
-    <Link
-      to="/#contact"
-      aria-label={`${service.title}: enquire about this service`}
+    <a
+      href={generalEnquiryHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${service.title}: enquire on WhatsApp (opens in a new tab)`}
       className="group flex h-full flex-col rounded-xl border border-white/[0.08] bg-white/[0.04] p-7 transition-colors duration-500 hover:border-gold/40 lg:p-8"
     >
       <div className="flex items-start justify-between">
@@ -51,7 +55,7 @@ function DarkServiceCard({ service }) {
         Enquire
         <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </span>
-    </Link>
+    </a>
   );
 }
 

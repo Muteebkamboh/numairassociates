@@ -6,10 +6,18 @@ import { Container, Eyebrow, Reveal, motionTokens } from './ui';
 /*
   "Let's Start a Conversation" (homepage, below the projects): a charcoal panel with a soft gold
   glow and a fine gold frame, with two direct actions: Call Us Now and a WhatsApp icon button.
+  Reused at the end of the Construction and FAQ pages with their own wording; the defaults are
+  the homepage text.
 */
-function StartConversation() {
+function StartConversation({
+  id = 'start-conversation',
+  eyebrow = 'Let’s Start a Conversation',
+  title = 'Your Next Property Opportunity Starts Here',
+  text = 'Whether you’re looking to buy, sell or explore investment opportunities, connect with Numair Associates for professional guidance.',
+  className = 'bg-paper pb-20 pt-4 lg:pb-28',
+}) {
   return (
-    <section id="start-conversation" className="bg-paper pb-20 pt-4 lg:pb-28">
+    <section id={id} className={className}>
       <Container>
         <div className="relative isolate overflow-hidden rounded-2xl bg-ink px-6 py-16 text-center text-ink-text sm:px-12 lg:py-24">
           {/* Warm glow, a faint architectural grid and an inset gold frame */}
@@ -23,19 +31,18 @@ function StartConversation() {
           <Reveal y={16}>
             <div className="flex items-center justify-center gap-4">
               <span className="h-px w-10 bg-gold" aria-hidden="true" />
-              <Eyebrow className="text-gold">Let’s Start a Conversation</Eyebrow>
+              <Eyebrow className="text-gold">{eyebrow}</Eyebrow>
               <span className="h-px w-10 bg-gold" aria-hidden="true" />
             </div>
           </Reveal>
           <Reveal delay={motionTokens.stagger}>
             <h2 className="heading-section mx-auto mt-6 max-w-3xl text-ink-text">
-              Your Next Property Opportunity Starts Here
+              {title}
             </h2>
           </Reveal>
           <Reveal delay={motionTokens.stagger * 2}>
             <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-ink-muted sm:text-[16px]">
-              Whether you’re looking to buy, sell or explore investment opportunities, connect with
-              Numair Associates for professional guidance.
+              {text}
             </p>
           </Reveal>
 

@@ -8,7 +8,12 @@ import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import DhaLahorePage from './pages/DhaLahorePage';
+import ConstructionPage from './pages/ConstructionPage';
+import NewsPage from './pages/NewsPage';
+import ArticlePage from './pages/ArticlePage';
+import FaqPage from './pages/FaqPage';
 import { findProject } from './data/projects';
+import { findArticle } from './data/news';
 import { usePathname } from './router';
 
 /*
@@ -20,10 +25,15 @@ const routes = {
   '/about': { page: AboutPage, title: 'About Us — Numair Associates', darkHero: true },
   '/projects': { page: ProjectsPage, title: 'Projects — Numair Associates', darkHero: true },
   '/projects/dha-lahore': { page: DhaLahorePage, title: 'DHA Lahore — Numair Associates', darkHero: true },
+  '/construction': { page: ConstructionPage, title: 'Construction & Development — Numair Associates', darkHero: true },
+  '/news': { page: NewsPage, title: 'Real Estate News & Insights — Numair Associates', darkHero: true },
+  '/faq': { page: FaqPage, title: 'Frequently Asked Questions — Numair Associates', darkHero: true },
 };
 
-// Exact routes first, then /projects/<slug> for each project in src/data/projects.js.
-// Any unknown path shows the homepage (an unknown project slug shows the Projects page).
+// Exact routes first, then /projects/<slug> for each project in src/data/projects.js and
+// /news/<slug> for each article in src/data/news.js. Any unknown path shows the homepage
+// (an unknown project slug shows the Projects page; an unknown article, the News page).
+// Article pages open on warm white, so their navbar is solid from the start.
 function resolveRoute(pathname) {
   if (routes[pathname]) return routes[pathname];
   const match = pathname.match(/^\/projects\/([a-z0-9-]+)$/);
@@ -33,6 +43,14 @@ function resolveRoute(pathname) {
       return { page: ProjectDetailPage, props: { project }, title: `${project.name} — Numair Associates`, darkHero: true };
     }
     return routes['/projects'];
+  }
+  const article = pathname.match(/^\/news\/([a-z0-9-]+)$/);
+  if (article) {
+    const found = findArticle(article[1]);
+    if (found) {
+      return { page: ArticlePage, props: { article: found }, title: `${found.title} — Numair Associates`, darkHero: false };
+    }
+    return routes['/news'];
   }
   return routes['/'];
 }

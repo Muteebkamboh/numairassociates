@@ -1,4 +1,4 @@
-import { contactDetails, navLinks, services, socialLinks } from '../data/content';
+import { contactDetails, footerLinks, services, socialLinks } from '../data/content';
 import { portfolio } from '../data/projects';
 import { Link } from '../router';
 import BrandIcon from './BrandIcon';
@@ -94,7 +94,7 @@ function Footer() {
 
             <div className="lg:col-span-2 lg:col-start-6">
               <FooterColumn title="Explore">
-                {navLinks.map((link) => (
+                {footerLinks.map((link) => (
                   <FooterLink key={link.href} href={link.href}>
                     {link.label}
                   </FooterLink>

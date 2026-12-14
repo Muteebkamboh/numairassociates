@@ -10,7 +10,7 @@ function Philosophy() {
           <Reveal x={-40} y={0}>
             <Eyebrow className="text-charcoal/55">Our Philosophy</Eyebrow>
             <h2 className="heading-section mt-7 text-[26px] leading-[1.25] sm:text-[32px] lg:text-[34px]">
-              We believe every Property decision deserves careful research, Clear guidance, and a
+              We believe every property decision deserves careful research, Clear guidance, And a
               long-term perspective —{' '}
               <span className="text-charcoal/50">Helping our clients choose opportunities with
               confidence.</span>

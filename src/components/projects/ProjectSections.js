@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from '../../router';
 import { ArrowIcon, Container, Reveal, ease } from '../ui';
 import Breadcrumb from './Breadcrumb';
+import ProjectGallery from './ProjectGallery';
 import ProjectImage from './ProjectImage';
 
 /*
@@ -122,10 +123,11 @@ export function PageBanner({ image, imagePosition = 'center', badge, title, subt
 }
 
 /*
-  Project Overview: tag, project name, the opening paragraph and an Enquire Now button, beside a
+  Project Overview: tag, project name, the opening paragraph and an Enquire Now button (opening
+  WhatsApp at `enquireHref`), beside a
   photograph (or any `aside`, e.g. a logo panel). Stacked on phones.
 */
-export function ProjectOverview({ title, paragraphs, image, aside, enquire }) {
+export function ProjectOverview({ title, paragraphs, image, aside, enquireHref }) {
   return (
     <section id="overview" className="scroll-mt-20 bg-paper py-20 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
@@ -141,9 +143,9 @@ export function ProjectOverview({ title, paragraphs, image, aside, enquire }) {
               <p className="mt-6 text-[15px] leading-[1.85] text-charcoal/70 sm:text-[16px]">{paragraph}</p>
             </Reveal>
           ))}
-          {enquire && (
+          {enquireHref && (
             <Reveal delay={0.22} className="mt-8">
-              <OutlineButton to="/#contact" onClick={enquire}>
+              <OutlineButton to={enquireHref}>
                 Enquire Now
               </OutlineButton>
             </Reveal>
@@ -158,6 +160,9 @@ export function ProjectOverview({ title, paragraphs, image, aside, enquire }) {
                   src={image.src}
                   alt={image.alt}
                   fit={image.fit || 'cover'}
+                  position={image.position}
+                  zoom={image.zoom}
+                  zoomOrigin={image.zoomOrigin}
                   className="aspect-[16/11] rounded-xl shadow-[0_30px_60px_-40px_rgba(36,35,33,0.55)]"
                 />
                 {image.credit && (
@@ -266,8 +271,9 @@ export function DarkSectionHeader({ tag, title, text }) {
 }
 
 /*
-  What's Inside (dark): the project's further photographs and plans, then the facilities and
-  options named in the supplied project information as a checklist.
+  What's Inside (dark): the project's further photographs and plans as a gallery (see
+  ProjectGallery.js), then the facilities and options named in the supplied project information
+  as a checklist.
 */
 export function WhatsInside({ features, visuals = [] }) {
   return (
@@ -279,27 +285,7 @@ export function WhatsInside({ features, visuals = [] }) {
           text="The property options and community facilities included in the project’s plan."
         />
 
-        {visuals.length > 0 && (
-          <ul className={`mx-auto mt-12 grid gap-5 lg:mt-14 ${visuals.length === 1 ? 'max-w-4xl' : 'sm:grid-cols-2'}`}>
-            {visuals.map((visual) => (
-              <Reveal as="li" key={visual.src}>
-                <figure className="relative overflow-hidden rounded-xl border border-white/10">
-                  <ProjectImage src={visual.src} alt={visual.alt} fit={visual.fit || 'cover'} className="aspect-[16/10]" />
-                  <figcaption className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2 sm:bottom-4 sm:left-4">
-                    <span className="rounded-full border border-gold/60 bg-ink/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold backdrop-blur-sm">
-                      {visual.caption || visual.alt}
-                    </span>
-                    {visual.credit && (
-                      <span className="rounded-full bg-ivory/90 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-charcoal/70">
-                        {visual.credit}
-                      </span>
-                    )}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </ul>
-        )}
+        <ProjectGallery visuals={visuals} />
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {features.map((feature, index) => (

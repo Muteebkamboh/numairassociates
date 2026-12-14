@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { contactDetails, enquiryTypes } from '../data/content';
+import { GENERAL_ENQUIRY_MESSAGE, contactDetails, enquiryTypes, whatsappLink } from '../data/content';
 import { ArrowIcon, Container, Eyebrow, Reveal } from './ui';
 
 const emptyForm = { name: '', email: '', phone: '', interest: enquiryTypes[0], message: '' };
@@ -13,6 +13,18 @@ let pendingPrefill = null;
 export function prefillEnquiry(detail) {
   pendingPrefill = detail;
   window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail }));
+}
+
+// The WhatsApp message for a completed form: the general enquiry line, then the visitor's details
+function enquiryMessage(values) {
+  const lines = [
+    `Name: ${values.name.trim()}`,
+    `Email: ${values.email.trim()}`,
+    values.phone.trim() && `Phone: ${values.phone.trim()}`,
+    `Enquiry type: ${values.interest}`,
+    `Message: ${values.message.trim()}`,
+  ].filter(Boolean);
+  return [GENERAL_ENQUIRY_MESSAGE, '', ...lines].join('\n');
 }
 
 // Returns an object of error messages, keyed by field name
@@ -56,6 +68,7 @@ function Contact() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'invalid' | 'valid'
+  const [sentHref, setSentHref] = useState(''); // the WhatsApp link of the last enquiry
 
   // Fill in the enquiry type and a starter message; never overwrite a message already typed
   useEffect(() => {
@@ -93,11 +106,11 @@ function Contact() {
       return;
     }
 
-    /*
-      BACKEND REQUIRED: nothing is sent yet. To deliver enquiries, post `values` to an
-      email/form service (e.g. Formspree, EmailJS, or your own API endpoint) here, and only
-      show a "sent" message after that request succeeds.
-    */
+    // Send Enquiry opens WhatsApp (same number as the floating button) with the details filled in;
+    // the visitor presses Send in WhatsApp to deliver it
+    const href = whatsappLink(enquiryMessage(values));
+    window.open(href, '_blank', 'noopener,noreferrer');
+    setSentHref(href);
     setStatus('valid');
     setValues(emptyForm);
   };
@@ -201,7 +214,7 @@ function Contact() {
                 <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
               <p className="max-w-[17rem] text-[12px] leading-relaxed text-ink-muted">
-                This form checks your details but is not yet connected to an inbox.
+                Opens WhatsApp with your details, ready to send to {contactDetails.phone}.
               </p>
             </div>
 
@@ -211,8 +224,18 @@ function Contact() {
               )}
               {status === 'valid' && (
                 <p className="border-l-2 border-lime pl-4 text-ink-text">
-                  Thank you — your enquiry passed all checks. This website is not yet connected to
-                  an email service, so the message has not been sent.
+                  Thank you. WhatsApp has opened with your enquiry; press Send there to deliver it to
+                  us. If it did not open,{' '}
+                  <a
+                    href={sentHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-lime underline-offset-4 hover:text-lime"
+                  >
+                    continue on WhatsApp
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  .
                 </p>
               )}
             </div>

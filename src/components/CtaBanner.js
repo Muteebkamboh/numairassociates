@@ -3,10 +3,14 @@ import { ArrowIcon, Container, Eyebrow, Reveal, RevealImage, motionTokens } from
 
 /*
   Closing invitation used at the end of inner pages: a contained dark photographic banner on a
-  sand ground. `onClick` can pre-fill the enquiry form (see prefillEnquiry in Contact.js).
+  sand ground. `to` may be a page link or a web address (e.g. a WhatsApp enquiry link), which opens
+  in a new tab. `onClick` can pre-fill the enquiry form (see prefillEnquiry in Contact.js).
   `image` is optional; without it the banner is plain charcoal with a soft gold glow.
   `rounded` gives the banner rounded corners (used on the About page).
 */
+const buttonClass =
+  'group mt-10 flex items-center justify-center gap-4 rounded-[2px] bg-gold px-8 py-4 text-[12px] font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-gold-light sm:inline-flex';
+
 function CtaBanner({ eyebrow, title, text, buttonLabel, to = '/#contact', onClick, image, rounded = false }) {
   return (
     <section className="bg-sand py-16 lg:py-24">
@@ -41,14 +45,18 @@ function CtaBanner({ eyebrow, title, text, buttonLabel, to = '/#contact', onClic
               <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-text/75">{text}</p>
             </Reveal>
             <Reveal delay={motionTokens.stagger * 3}>
-              <Link
-                to={to}
-                onClick={onClick}
-                className="group mt-10 flex items-center justify-center gap-4 rounded-[2px] bg-gold px-8 py-4 text-[12px] font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-gold-light sm:inline-flex"
-              >
-                {buttonLabel}
-                <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              {/^https?:/.test(to) ? (
+                <a href={to} target="_blank" rel="noopener noreferrer" onClick={onClick} className={buttonClass}>
+                  {buttonLabel}
+                  <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ) : (
+                <Link to={to} onClick={onClick} className={buttonClass}>
+                  {buttonLabel}
+                  <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              )}
             </Reveal>
           </div>
         </div>
